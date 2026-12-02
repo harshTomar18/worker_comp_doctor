@@ -80,7 +80,7 @@ export default function ContactPage() {
             </div>
           </div>
 
-          <div className="form-card">
+          <div className="form-card form-card-compact">
             <div className="form-card-header">
               <h2>Send Us a Message</h2>
               <p className="form-note">

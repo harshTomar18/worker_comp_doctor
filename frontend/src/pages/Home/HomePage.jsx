@@ -3,30 +3,62 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, MapPin, Phone, ShieldCheck } from 'lucide-react';
 import SeoHead from '../../components/common/SeoHead';
 import AppointmentForm from '../../components/forms/AppointmentForm';
-import ProviderCard from '../../components/cards/ProviderCard';
+import ProviderMarquee from '../../components/cards/ProviderMarquee';
 import { HOME_DATA } from '../../data/home';
 import { PROVIDERS } from '../../data/providers';
 import { NAV_LOCATIONS, SITE } from '../../data/site';
 import { useAppointmentModal } from '../../context/AppointmentModalContext';
 import {
-  fetchPublicMaster,
+  fetchPublicPageContent,
   fetchPublicProviders,
+  resolvePublicMedia,
 } from '../../services/publicContentService';
 
-const DEFAULT_LOCATION_TABS = [
-  'All',
-  'Queens',
-  'Brooklyn',
-  'Manhattan',
-  'Bronx',
-  'Staten Island',
-];
+const DEFAULT_HOME_PAGE = {
+  ...HOME_DATA,
+  hero: {
+    ...HOME_DATA.hero,
+    formTitle: 'Find Workers Comp Doctors Near You',
+    formSubtitle: 'Doctor appointments are subject to availability.',
+  },
+  networkIntro: {
+    ...HOME_DATA.networkIntro,
+    image: '/images/Physical-Therapy-in-a-Modern-Clinic.jpg',
+  },
+  specialtiesSection: {
+    eyebrow: 'Specialized Network for Injury',
+    title: 'Explore Healthcare Options Across Different Specialties',
+    description:
+      'Not every workplace injury calls for the same type of medical professional. We help you identify the right type of provider to contact for your medical needs.',
+  },
+  injuriesSection: {
+    eyebrow: 'Injuries by Body Area',
+    title: 'Find Providers for Different Types of Work Injuries',
+    description:
+      'Heavy lifting, repetitive movements, a workplace fall, or an unexpected accident — identifying an appropriate medical specialty helps you understand where to start.',
+  },
+  whyChooseSection: {
+    eyebrow: 'Why Patients Choose Us',
+    title: 'A Simpler Way to Find a Workers Compensation Doctor',
+    description:
+      'After a workplace injury, tracking down a healthcare provider can eat up time and research. WorkersCompDoctorNearMe.com helps make that initial process more straightforward.',
+  },
+  testimonialsSection: {
+    eyebrow: 'Real Stories',
+    title: 'Real Patients, Real Recoveries',
+  },
+  ctaBanner: {
+    title: 'Ready to Connect With a Workers’ Compensation Doctor?',
+    description:
+      'Call our team directly or submit an online appointment request to explore orthopedic, chiropractic, pain management, and physical therapy providers near you.',
+    buttonText: 'Request Appointment',
+  },
+};
 
 export default function HomePage() {
   const { openModal } = useAppointmentModal();
-  const [selectedLocation, setSelectedLocation] = useState('All');
   const [providers, setProviders] = useState(PROVIDERS);
-  const [locationTabs, setLocationTabs] = useState(DEFAULT_LOCATION_TABS);
+  const [pageData, setPageData] = useState(DEFAULT_HOME_PAGE);
 
   useEffect(() => {
     fetchPublicProviders()
@@ -34,19 +66,19 @@ export default function HomePage() {
         if (Array.isArray(list)) setProviders(list);
       })
       .catch(() => {});
-    fetchPublicMaster('location')
-      .then((list) => {
-        if (Array.isArray(list) && list.length > 0) {
-          setLocationTabs(['All', ...list.map((item) => item.name)]);
+    fetchPublicPageContent('home')
+      .then((data) => {
+        if (data && typeof data === 'object') {
+          setPageData((prev) => ({ ...prev, ...data }));
         }
       })
       .catch(() => {});
   }, []);
 
-  const featuredProviders =
-    selectedLocation === 'All'
-      ? providers.filter((p) => p.featured).slice(0, 8)
-      : providers.filter((p) => p.location === selectedLocation).slice(0, 8);
+  const marqueeProviders = useMemo(() => {
+    const featured = providers.filter((p) => p.featured);
+    return featured.length > 0 ? featured : providers;
+  }, [providers]);
 
   const homeSchema = useMemo(
     () => ({
@@ -71,9 +103,9 @@ export default function HomePage() {
   return (
     <>
       <SeoHead
-        title={HOME_DATA.seo.title}
-        description={HOME_DATA.seo.description}
-        canonical={HOME_DATA.seo.canonical}
+        title={pageData.seo?.title || HOME_DATA.seo.title}
+        description={pageData.seo?.description || HOME_DATA.seo.description}
+        canonical={pageData.seo?.canonical || HOME_DATA.seo.canonical}
         schema={homeSchema}
       />
 
@@ -83,13 +115,10 @@ export default function HomePage() {
           <div>
             <span className="eyebrow">
               <ShieldCheck size={14} aria-hidden="true" />
-              {HOME_DATA.hero.eyebrow}
+              {pageData.hero?.eyebrow}
             </span>
-            <h1>
-              Looking for a{' '}
-              <span className="hero-title-accent">Workers Comp Doctor</span> Near Me?
-            </h1>
-            <p className="hero-subtitle">{HOME_DATA.hero.subtitle}</p>
+            <h1>{pageData.hero?.title}</h1>
+            <p className="hero-subtitle">{pageData.hero?.subtitle}</p>
 
             <div className="hero-actions">
               <button
@@ -111,8 +140,10 @@ export default function HomePage() {
 
           <div className="form-card hero-form-compact">
             <div className="form-card-header">
-              <h2>Find Workers Comp Doctors Near You</h2>
-              <p className="form-note">Doctor appointments are subject to availability.</p>
+              <h2>{pageData.hero?.formTitle || 'Find Workers Comp Doctors Near You'}</h2>
+              <p className="form-note">
+                {pageData.hero?.formSubtitle || 'Doctor appointments are subject to availability.'}
+              </p>
             </div>
             <AppointmentForm submitLabel="Submit Request" />
           </div>
@@ -140,13 +171,15 @@ export default function HomePage() {
         <div className="container">
           <div className="split-layout mb-6">
             <div>
-              <span className="eyebrow">{HOME_DATA.networkIntro.eyebrow}</span>
-              <h2 className="mt-4 mb-4">{HOME_DATA.networkIntro.title}</h2>
-              <p className="lead">{HOME_DATA.networkIntro.description}</p>
+              <span className="eyebrow">{pageData.networkIntro?.eyebrow}</span>
+              <h2 className="mt-4 mb-4">{pageData.networkIntro?.title}</h2>
+              <p className="lead">{pageData.networkIntro?.description}</p>
             </div>
             <div className="media-frame">
               <img
-                src="/images/Physical-Therapy-in-a-Modern-Clinic.jpg"
+                src={resolvePublicMedia(
+                  pageData.networkIntro?.image || '/images/Physical-Therapy-in-a-Modern-Clinic.jpg'
+                )}
                 alt="Healthcare provider examining an injured worker"
                 loading="lazy"
                 decoding="async"
@@ -154,32 +187,14 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="filter-bar">
-            <div className="filter-tabs" role="tablist" aria-label="Filter featured providers by location">
-              {locationTabs.map((loc) => (
-                  <button
-                    key={loc}
-                    type="button"
-                    role="tab"
-                    aria-selected={selectedLocation === loc}
-                    className={`filter-tab ${selectedLocation === loc ? 'active' : ''}`}
-                    onClick={() => setSelectedLocation(loc)}
-                  >
-                    {loc}
-                  </button>
-              ))}
-            </div>
+          <div className="filter-bar" style={{ justifyContent: 'flex-end' }}>
             <Link to="/provider-network/" className="btn btn-outline">
               Explore Full Network ({providers.length} Providers)
               <ArrowRight size={16} aria-hidden="true" />
             </Link>
           </div>
 
-          <div className="grid grid-4">
-            {featuredProviders.map((provider) => (
-              <ProviderCard key={provider.id} provider={provider} />
-            ))}
-          </div>
+          <ProviderMarquee providers={marqueeProviders} />
         </div>
       </section>
 
@@ -187,20 +202,16 @@ export default function HomePage() {
       <section className="section section-surface">
         <div className="container">
           <div className="section-header section-header-center">
-            <span className="eyebrow">Specialized Network for Injury</span>
-            <h2>Explore Healthcare Options Across Different Specialties</h2>
-            <p className="lead">
-              Not every workplace injury calls for the same type of medical professional.
-              We help you identify the right type of provider to contact for your medical
-              needs.
-            </p>
+            <span className="eyebrow">{pageData.specialtiesSection?.eyebrow}</span>
+            <h2>{pageData.specialtiesSection?.title}</h2>
+            <p className="lead">{pageData.specialtiesSection?.description}</p>
           </div>
 
           <div className="grid grid-4">
-            {HOME_DATA.specialties.map((spec) => (
-              <article key={spec.id} className="card card-hover specialty-card text-center">
+            {(pageData.specialties || []).map((spec, idx) => (
+              <article key={spec.id || spec.title || idx} className="card card-hover specialty-card text-center">
                 <div className="specialty-card-photo">
-                  <img src={spec.image} alt={spec.title} loading="lazy" />
+                  <img src={resolvePublicMedia(spec.image)} alt={spec.title} loading="lazy" />
                 </div>
                 <h3>{spec.title}</h3>
                 <p>{spec.description}</p>
@@ -228,25 +239,21 @@ export default function HomePage() {
       <section className="section">
         <div className="container">
           <div className="section-header section-header-center">
-            <span className="eyebrow">Injuries by Body Area</span>
-            <h2>Find Providers for Different Types of Work Injuries</h2>
-            <p className="lead">
-              Heavy lifting, repetitive movements, a workplace fall, or an unexpected
-              accident — identifying an appropriate medical specialty helps you understand
-              where to start.
-            </p>
+            <span className="eyebrow">{pageData.injuriesSection?.eyebrow}</span>
+            <h2>{pageData.injuriesSection?.title}</h2>
+            <p className="lead">{pageData.injuriesSection?.description}</p>
           </div>
 
           <div className="grid grid-3">
-            {HOME_DATA.bodyInjuries.map((item) => (
-              <article key={item.title} className="card card-hover specialty-card">
+            {(pageData.bodyInjuries || []).map((item, idx) => (
+              <article key={item.title || idx} className="card card-hover specialty-card">
                 <div className="injury-card-media">
-                  <img src={item.image} alt={item.title} loading="lazy" />
+                  <img src={resolvePublicMedia(item.image)} alt={item.title} loading="lazy" />
                 </div>
                 <h3>{item.title}</h3>
                 <p>{item.description}</p>
                 <div className="injury-tags">
-                  {item.conditions.map((cond) => (
+                  {(item.conditions || []).map((cond) => (
                     <span key={cond} className="tag-pill">
                       {cond}
                     </span>
@@ -269,18 +276,14 @@ export default function HomePage() {
       <section className="section section-surface">
         <div className="container">
           <div className="section-header">
-            <span className="eyebrow">Why Patients Choose Us</span>
-            <h2>A Simpler Way to Find a Workers Compensation Doctor</h2>
-            <p className="lead">
-              After a workplace injury, tracking down a healthcare provider can eat up time
-              and research. WorkersCompDoctorNearMe.com helps make that initial process
-              more straightforward.
-            </p>
+            <span className="eyebrow">{pageData.whyChooseSection?.eyebrow}</span>
+            <h2>{pageData.whyChooseSection?.title}</h2>
+            <p className="lead">{pageData.whyChooseSection?.description}</p>
           </div>
 
           <div className="grid grid-3">
-            {HOME_DATA.whyChooseUs.map((item, idx) => (
-              <article key={item.title} className="card">
+            {(pageData.whyChooseUs || []).map((item, idx) => (
+              <article key={item.title || idx} className="card">
                 <span className="step-number">{idx + 1}</span>
                 <h3 className="mb-4">{item.title}</h3>
                 <p className="text-muted">{item.description}</p>
@@ -294,13 +297,13 @@ export default function HomePage() {
       <section className="section">
         <div className="container">
           <div className="section-header section-header-center">
-            <span className="eyebrow">Real Stories</span>
-            <h2>Real Patients, Real Recoveries</h2>
+            <span className="eyebrow">{pageData.testimonialsSection?.eyebrow}</span>
+            <h2>{pageData.testimonialsSection?.title}</h2>
           </div>
 
           <div className="grid grid-3">
-            {HOME_DATA.testimonials.slice(0, 3).map((t) => (
-              <article key={t.name} className="card testimonial-card">
+            {(pageData.testimonials || []).slice(0, 3).map((t, idx) => (
+              <article key={t.name || idx} className="card testimonial-card">
                 <p className="testimonial-quote">&ldquo;{t.quote}&rdquo;</p>
                 <div>
                   <div className="testimonial-author">{t.name}</div>
@@ -317,12 +320,8 @@ export default function HomePage() {
         <div className="container">
           <div className="cta-banner">
             <div>
-              <h2>Ready to Connect With a Workers&apos; Compensation Doctor?</h2>
-              <p>
-                Call our team directly or submit an online appointment request to explore
-                orthopedic, chiropractic, pain management, and physical therapy providers
-                near you.
-              </p>
+              <h2>{pageData.ctaBanner?.title}</h2>
+              <p>{pageData.ctaBanner?.description}</p>
             </div>
             <div className="cta-banner-actions">
               <button
@@ -330,7 +329,7 @@ export default function HomePage() {
                 className="btn btn-primary btn-lg"
                 onClick={() => openModal(null)}
               >
-                Request Appointment
+                {pageData.ctaBanner?.buttonText || 'Request Appointment'}
               </button>
               <a href={SITE.phoneHref} className="btn btn-outline-inverse btn-lg">
                 <Phone size={18} aria-hidden="true" />

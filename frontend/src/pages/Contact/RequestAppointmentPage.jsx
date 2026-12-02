@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Clock, Mail, Phone } from 'lucide-react';
+import { ArrowRight, Clock, Mail, Phone } from 'lucide-react';
 import SeoHead from '../../components/common/SeoHead';
 import AppointmentForm from '../../components/forms/AppointmentForm';
 import { SITE } from '../../data/site';
@@ -77,7 +77,7 @@ export default function RequestAppointmentPage() {
             </div>
           </div>
 
-          <div className="form-card">
+          <div className="form-card form-card-compact" id="appointment-form">
             <div className="form-card-header">
               <h2>Need an Appointment?</h2>
               <p className="form-note">
@@ -88,6 +88,27 @@ export default function RequestAppointmentPage() {
             </div>
             <AppointmentForm submitLabel="Submit Request" />
           </div>
+        </div>
+      </section>
+
+      <section className="cta-band">
+        <div className="container cta-band-inner">
+          <div className="cta-band-content">
+            <h2>Still Searching for a Workers Comp Doctor Near Me?</h2>
+            <p>
+              After a workplace fall, a lifting injury or a construction accident, finding
+              an appropriate healthcare provider is an important next step. The same goes
+              for a repetitive strain injury or any other work-related accident.
+              WorkersCompDoctorNearMe.com helps individuals looking for a Workers&apos;
+              Compensation doctor near me connect with potential healthcare professionals.
+              Give our team a call today, or use the online form if you&apos;d rather, and
+              we&apos;ll help you get started.
+            </p>
+          </div>
+          <a href="#appointment-form" className="btn btn-navy btn-pill">
+            <span>Request Help Finding a Doctor</span>
+            <ArrowRight size={16} aria-hidden="true" />
+          </a>
         </div>
       </section>
     </>

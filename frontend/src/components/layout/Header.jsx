@@ -4,6 +4,7 @@ import { ChevronDown, Mail, Menu, Phone, X } from 'lucide-react';
 import { MAIN_NAV, NAV_LOCATIONS, SITE } from '../../data/site';
 import { useAppointmentModal } from '../../context/AppointmentModalContext';
 import { fetchPublicLocationPages } from '../../services/publicContentService';
+import LanguageSwitcher from '../common/LanguageSwitcher';
 
 export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -54,6 +55,7 @@ export default function Header() {
               <Mail size={13} aria-hidden="true" />
               <span>{SITE.email}</span>
             </a>
+            <LanguageSwitcher variant="topbar" />
           </div>
         </div>
       </div>
@@ -208,6 +210,7 @@ export default function Header() {
               >
                 Request Appointment
               </button>
+              <LanguageSwitcher variant="mobile" />
             </div>
           </nav>
         </div>

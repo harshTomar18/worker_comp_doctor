@@ -46,6 +46,15 @@ import {
   publicRedirectRouter,
 } from './modules/redirects/redirect.routes.js';
 import {
+  adminDoctorInquiryRouter,
+  publicDoctorInquiryRouter,
+} from './modules/doctorInquiries/doctorInquiry.routes.js';
+import {
+  adminPageContentRouter,
+  publicPageContentRouter,
+} from './modules/pageContent/pageContent.routes.js';
+import { ensurePageContentSeeded } from './modules/pageContent/pageContent.service.js';
+import {
   getFrontendDistDir,
   ssrSeoMiddleware,
 } from './modules/seo/ssrSeo.middleware.js';
@@ -74,6 +83,8 @@ app.use('/api/faqs', publicFaqRouter);
 app.use('/api/master', publicMasterRouter);
 app.use('/api/location-pages', publicLocationPageRouter);
 app.use('/api/redirects', publicRedirectRouter);
+app.use('/api/doctor-inquiries', publicDoctorInquiryRouter);
+app.use('/api/page-content', publicPageContentRouter);
 app.use('/', publicSitemapRouter);
 
 // Admin APIs (Protected by JWT + RBAC)
@@ -87,6 +98,8 @@ app.use('/api/admin/master', adminMasterRouter);
 app.use('/api/admin/location-pages', adminLocationPageRouter);
 app.use('/api/admin/sitemap', adminSitemapRouter);
 app.use('/api/admin/redirects', adminRedirectRouter);
+app.use('/api/admin/doctor-inquiries', adminDoctorInquiryRouter);
+app.use('/api/admin/page-content', adminPageContentRouter);
 
 const frontendDist = getFrontendDistDir();
 if (frontendDist) {
@@ -108,6 +121,7 @@ app.use(errorHandler);
 connectDB()
   .then(async () => {
     await seedDatabaseIfEmpty();
+    await ensurePageContentSeeded();
     app.listen(ENV.PORT, '127.0.0.1', () => {
       console.log(`WCD Backend API listening on http://127.0.0.1:${ENV.PORT}`);
     });

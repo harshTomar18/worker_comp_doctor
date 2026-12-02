@@ -47,3 +47,7 @@ export function fetchPublicMaster(type = '') {
 export function fetchPublicRedirects() {
   return fetchJson('/api/redirects/active');
 }
+
+export function fetchPublicPageContent(slug) {
+  return fetchJson(`/api/page-content/${encodeURIComponent(slug)}`);
+}

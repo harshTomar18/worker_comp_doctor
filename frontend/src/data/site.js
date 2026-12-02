@@ -63,5 +63,6 @@ export const FOOTER_QUICK_LINKS = [
   { label: 'Specialty', path: '/specialty/' },
   { label: 'Blogs', path: '/blogs/' },
   { label: 'Request Appointment', path: '/request-an-appointment/' },
+  { label: 'For Doctors & Clinics', path: '/for-doctors/' },
   { label: 'Contact Us', path: '/contact-us/' },
 ];

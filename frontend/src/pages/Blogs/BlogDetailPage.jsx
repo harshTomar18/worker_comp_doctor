@@ -131,7 +131,7 @@ export default function BlogDetailPage({ post: staticPost }) {
           </article>
 
           <aside className="sticky-sidebar">
-            <div className="form-card">
+            <div className="form-card form-card-compact">
               <div className="form-card-header">
                 <h3>Find Workers Comp Doctors Near You</h3>
                 <p className="form-note">Doctor appointments are subject to availability.</p>

@@ -106,13 +106,14 @@ export default function LocationPage({ locationSlug }) {
                 Book Appointment
                 <ArrowRight size={18} aria-hidden="true" />
               </button>
-              <a href="#conditions" className="btn btn-outline-inverse btn-lg">
-                View Conditions
+              <a href={SITE.phoneHref} className="btn btn-outline-inverse btn-lg">
+                <Phone size={18} aria-hidden="true" />
+                {SITE.phoneDisplay}
               </a>
             </div>
           </div>
 
-          <div className="form-card">
+          <div className="form-card form-card-compact">
             <div className="form-card-header">
               <h2>Find Workers Comp Doctors Near You</h2>
               <p className="form-note">Doctor appointments are subject to availability.</p>

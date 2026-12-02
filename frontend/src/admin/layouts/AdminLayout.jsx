@@ -11,6 +11,7 @@ export default function AdminLayout() {
   const shellClasses = [
     'admin-root',
     'admin-shell',
+    'notranslate',
     collapsed ? 'admin-shell-collapsed' : '',
     mobileOpen ? 'admin-shell-mobile-open' : '',
   ]

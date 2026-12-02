@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import {
-  ArrowRightLeft,
   CalendarCheck,
   ChevronDown,
   ChevronLeft,
@@ -16,6 +15,7 @@ import {
   Settings,
   ShieldPlus,
   Stethoscope,
+  UserPlus,
 } from 'lucide-react';
 import { useAdminAuth } from '../context/AdminAuthContext';
 
@@ -83,16 +83,20 @@ const NAV_ITEMS = [
     to: '/admin/master-data',
   },
   {
-    key: 'sitemap',
-    label: 'Sitemap & URLs',
+    key: 'seo',
+    label: 'SEO',
     icon: Network,
-    to: '/admin/sitemap',
+    children: [
+      { label: 'Sitemap & URLs', to: '/admin/sitemap' },
+      { label: '301 Redirects', to: '/admin/redirects' },
+      { label: 'Page Content', to: '/admin/page-content' },
+    ],
   },
   {
-    key: 'redirects',
-    label: '301 Redirects',
-    icon: ArrowRightLeft,
-    to: '/admin/redirects',
+    key: 'doctor-inquiries',
+    label: 'Doctor Inquiries',
+    icon: UserPlus,
+    to: '/admin/doctor-inquiries',
   },
   {
     key: 'settings',
@@ -110,11 +114,12 @@ export default function AdminSidebar({
   const { admin, logout } = useAdminAuth();
   const location = useLocation();
   const [openGroups, setOpenGroups] = useState({
-    providers: true,
-    appointments: true,
+    providers: false,
+    appointments: false,
     blogs: false,
     locations: false,
     faqs: false,
+    seo: false,
   });
 
   const toggleGroup = (key) => {

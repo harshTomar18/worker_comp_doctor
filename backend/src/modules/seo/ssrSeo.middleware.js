@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { Blog } from '../../models/Blog.js';
 import { Category } from '../../models/Category.js';
 import { LocationPage } from '../../models/LocationPage.js';
+import { PageContent } from '../../models/PageContent.js';
 import { SitemapEntry } from '../../models/SitemapEntry.js';
 import { findActiveRedirect } from '../redirects/redirect.service.js';
 
@@ -83,6 +84,12 @@ const CORE_SEO = {
       'Connect with experienced injury specialists quickly and get the personalized care you need for a smooth recovery. Submit an appointment request online.',
     h1: 'Request An Appointment',
   },
+  '/for-doctors/': {
+    title: 'For Doctors & Clinics | Join WorkersCompDoctorsNearMe.com',
+    description:
+      'Apply to join our New York Workers’ Compensation and No-Fault doctor directory. Connect with injured workers seeking board-certified specialists across NYC and Long Island.',
+    h1: 'For Doctors & Clinics',
+  },
   '/thank-you/': {
     title: 'Thank You - Workers Comp Doctor Near In New York City',
     description:
@@ -112,7 +119,18 @@ async function resolveRouteSeo(reqPath, siteUrl) {
   }
 
   if (CORE_SEO[norm]) {
-    const core = CORE_SEO[norm];
+    let core = CORE_SEO[norm];
+    if (norm === '/' || norm === '/about-us/') {
+      const pageSlug = norm === '/' ? 'home' : 'about';
+      const dynamicPage = await PageContent.findOne({ slug: pageSlug }).select('data.seo').lean();
+      if (dynamicPage?.data?.seo) {
+        core = {
+          ...core,
+          title: dynamicPage.data.seo.title || core.title,
+          description: dynamicPage.data.seo.description || core.description,
+        };
+      }
+    }
     const breadcrumbSchema =
       norm === '/'
         ? ''

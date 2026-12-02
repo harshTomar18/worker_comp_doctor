@@ -27,6 +27,7 @@ const ContactPage = lazy(() => import('../pages/Contact/ContactPage'));
 const RequestAppointmentPage = lazy(() =>
   import('../pages/Contact/RequestAppointmentPage')
 );
+const ForDoctorsPage = lazy(() => import('../pages/Contact/ForDoctorsPage'));
 const ThankYouPage = lazy(() => import('../pages/Contact/ThankYouPage'));
 
 // Lazy-loaded Admin Panel
@@ -60,6 +61,8 @@ const AdminFaqList = lazy(() => import('../admin/pages/FAQs/FaqList'));
 const AdminMasterData = lazy(() => import('../admin/pages/MasterData'));
 const AdminSitemapManager = lazy(() => import('../admin/pages/SitemapManager'));
 const AdminRedirectManager = lazy(() => import('../admin/pages/RedirectManager'));
+const AdminDoctorInquiries = lazy(() => import('../admin/pages/DoctorInquiries'));
+const AdminPageContent = lazy(() => import('../admin/pages/PageContentManager'));
 const AdminSettings = lazy(() => import('../admin/pages/Settings'));
 
 function ScrollToTop() {
@@ -122,6 +125,8 @@ export default function AppRoutes() {
               <Route path="master-data" element={<AdminMasterData />} />
               <Route path="sitemap" element={<AdminSitemapManager />} />
               <Route path="redirects" element={<AdminRedirectManager />} />
+              <Route path="doctor-inquiries" element={<AdminDoctorInquiries />} />
+              <Route path="page-content" element={<AdminPageContent />} />
               <Route path="settings" element={<AdminSettings />} />
             </Route>
           </Route>
@@ -149,6 +154,8 @@ export default function AppRoutes() {
               path="/request-an-appointment/"
               element={<RequestAppointmentPage />}
             />
+            <Route path="/for-doctors" element={<ForDoctorsPage />} />
+            <Route path="/for-doctors/" element={<ForDoctorsPage />} />
             <Route path="/thank-you" element={<ThankYouPage />} />
             <Route path="/thank-you/" element={<ThankYouPage />} />
 

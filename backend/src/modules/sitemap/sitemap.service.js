@@ -17,6 +17,12 @@ const CORE_ROUTES = [
     priority: 0.8,
     changefreq: 'monthly',
   },
+  {
+    path: '/for-doctors/',
+    label: 'For Doctors & Clinics',
+    priority: 0.8,
+    changefreq: 'monthly',
+  },
 ];
 
 function normalizePath(raw = '') {
