@@ -12,7 +12,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DIST_DIR = path.resolve(__dirname, '../../../../frontend/dist');
 const DIST_INDEX = path.join(DIST_DIR, 'index.html');
 const DEV_INDEX = path.resolve(__dirname, '../../../../frontend/index.html');
-const DEFAULT_OG_IMAGE_PATH = '/images/workerscompdoctorsnearme%20logo.png';
+const DEFAULT_OG_IMAGE_PATH = '/images/workerscompdoctorsnearme-Fabicon.png';
 
 function escapeHtml(str = '') {
   return String(str)
