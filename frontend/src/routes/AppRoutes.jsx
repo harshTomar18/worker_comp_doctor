@@ -4,9 +4,16 @@ import { fetchPublicRedirects } from '../services/publicContentService';
 import MainLayout from '../layouts/MainLayout';
 import PageLoader from '../components/common/PageLoader';
 import HomePage from '../pages/Home/HomePage';
-import { LOCATIONS } from '../data/locations';
-import { BLOG_POSTS } from '../data/blogs';
 import ProtectedAdminRoute from '../admin/components/ProtectedAdminRoute';
+
+const LOCATION_SLUGS = [
+  'workers-comp-doctor-near-me-in-queens',
+  'workers-comp-doctor-near-me-in-brooklyn',
+  'workers-comp-doctor-near-me-in-bronx',
+  'workers-comp-doctor-near-me-in-manhattan',
+  'workers-comp-doctor-near-me-in-staten-island',
+  'workers-comp-doctor-near-me-in-westchester',
+];
 
 const AboutPage = lazy(() => import('../pages/About/AboutPage'));
 const ProviderNetworkPage = lazy(() =>
@@ -145,23 +152,15 @@ export default function AppRoutes() {
             <Route path="/thank-you" element={<ThankYouPage />} />
             <Route path="/thank-you/" element={<ThankYouPage />} />
 
-            {LOCATIONS.map((loc) => (
+            {LOCATION_SLUGS.map((slug) => (
               <Route
-                key={loc.slug}
-                path={`/${loc.slug}/*`}
-                element={<LocationPage locationSlug={loc.slug} />}
+                key={slug}
+                path={`/${slug}/*`}
+                element={<LocationPage locationSlug={slug} />}
               />
             ))}
 
-            {BLOG_POSTS.map((post) => (
-              <Route
-                key={post.slug}
-                path={`/${post.slug}/*`}
-                element={<BlogDetailPage post={post} />}
-              />
-            ))}
-
-            {/* Dynamic fallback for newly published blogs */}
+            {/* Dynamic fallback for blogs and newly created location pages */}
             <Route path="/:slug" element={<BlogDetailPage />} />
             <Route path="/:slug/" element={<BlogDetailPage />} />
           </Route>

@@ -142,7 +142,7 @@ export const BLOG_POSTS = [
     "date": "2026-11-17T08:23:31",
     "dateFormatted": "November 17, 2026",
     "excerpt": "Finding a healthcare provider after a workplace injury involves more than searching for the nearest medical office. Injured workers may [&hellip;]",
-    "featuredImage": "/images/About-Us.png",
+    "featuredImage": "/images/About-Us.jpg",
     "categories": [
       {
         "id": 44,

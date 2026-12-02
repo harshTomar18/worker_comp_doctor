@@ -146,7 +146,7 @@ export default function HomePage() {
             </div>
             <div className="media-frame">
               <img
-                src="/images/Physical-Therapy-in-a-Modern-Clinic.png"
+                src="/images/Physical-Therapy-in-a-Modern-Clinic.jpg"
                 alt="Healthcare provider examining an injured worker"
                 loading="lazy"
                 decoding="async"

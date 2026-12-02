@@ -1,4 +1,5 @@
 import express from 'express';
+import compression from 'compression';
 import cors from 'cors';
 import mongoose from 'mongoose';
 import { ENV } from './config/env.js';
@@ -50,9 +51,10 @@ import {
 } from './modules/seo/ssrSeo.middleware.js';
 
 const app = express();
+app.use(compression());
 app.use(cors());
 app.use(express.json({ limit: '5mb' }));
-app.use('/uploads', express.static(UPLOAD_DIR));
+app.use('/uploads', express.static(UPLOAD_DIR, { maxAge: '30d' }));
 
 app.get('/api/health', (_req, res) => {
   const connected = mongoose.connection.readyState === 1;
@@ -88,7 +90,16 @@ app.use('/api/admin/redirects', adminRedirectRouter);
 
 const frontendDist = getFrontendDistDir();
 if (frontendDist) {
-  app.use(express.static(frontendDist, { index: false }));
+  app.use(
+    express.static(frontendDist, {
+      index: false,
+      setHeaders: (res, filePath) => {
+        if (filePath.includes('assets') || filePath.includes('images')) {
+          res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+        }
+      },
+    })
+  );
 }
 app.use(ssrSeoMiddleware);
 

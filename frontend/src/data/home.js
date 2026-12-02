@@ -29,28 +29,28 @@ export const HOME_DATA = {
       title: 'Physical Therapy',
       description:
         'Rehabilitation is the focus here: mobility, strength, flexibility and physical function. Explore physical therapy providers who offer these services.',
-      image: '/images/Physical-TherapyManagement.png',
+      image: '/images/Physical-TherapyManagement.jpg',
     },
     {
       id: 'pain-management',
       title: 'Pain Management',
       description:
         'Pain can be acute or chronic, and it comes in different types. Connect with potential pain management professionals who evaluate and treat these conditions.',
-      image: '/images/Pain-Management.png',
+      image: '/images/Pain-Management.jpg',
     },
     {
       id: 'chiropractic-care',
       title: 'Chiropractic Care',
       description:
         'Explore chiropractors who offer services for certain musculoskeletal conditions. That includes back pain and neck discomfort, plus other work-related injuries.',
-      image: '/images/Chiropractic-Care.png',
+      image: '/images/Chiropractic-Care.jpg',
     },
     {
       id: 'orthopedics',
       title: 'Orthopedics',
       description:
         'Bones, joints, muscles, ligaments. Find potential orthopedic providers for conditions involving any of them, plus fractures and other musculoskeletal injuries.',
-      image: '/images/Orthopedics.png',
+      image: '/images/Orthopedics.jpg',
     },
   ],
   bodyInjuries: [
@@ -58,42 +58,42 @@ export const HOME_DATA = {
       title: 'Hand & Wrist',
       description:
         'Specialized care for wrist sprains, fractures, tendons, and repetitive strain.',
-      image: '/images/Hand-Wrist.png',
+      image: '/images/Hand-Wrist.jpg',
       conditions: ['Carpal Tunnel', 'Wrist Sprain', 'Hand Fracture', 'Tendon Injury'],
     },
     {
       title: 'Neck & Back',
       description:
         'Care for neck pain, herniated discs, sciatica, cervical pain, and spinal strain.',
-      image: '/images/Neck-Back.png',
+      image: '/images/Neck-Back.jpg',
       conditions: ['Neck Pain', 'Herniated Disc', 'Sciatica', 'Cervical Pain'],
     },
     {
       title: 'Shoulder & Elbow',
       description:
         'Treatment for rotator cuff injuries, frozen shoulder, joint pain, and tennis elbow.',
-      image: '/images/Shoulder-Elbow.png',
+      image: '/images/Shoulder-Elbow.jpg',
       conditions: ['Rotator Cuff', 'Frozen Shoulder', 'Joint Pain', 'Tennis Elbow'],
     },
     {
       title: 'Muscle & Soft Tissue',
       description:
         'Recovery focused care for muscle strains, soft tissue, ligament, and accident related pain.',
-      image: '/images/Muscle-Soft-Tissue.png',
+      image: '/images/Muscle-Soft-Tissue.jpg',
       conditions: ['Muscle Strain', 'Soft Tissue Pain', 'Sports Injury', 'Ligament Tear'],
     },
     {
       title: 'Hip & Knee Pain',
       description:
         'Treatment for hip pain, ACL injuries, knee pain, arthritis, and meniscus tears.',
-      image: '/images/Hip-Knee.png',
+      image: '/images/Hip-Knee.jpg',
       conditions: ['Hip Pain', 'ACL Injury', 'Knee Arthritis', 'Meniscus Tear'],
     },
     {
       title: 'Foot & Ankle',
       description:
         'Care for ankle sprains, heel, Achilles injuries, and other accident-related problems.',
-      image: '/images/Foot-Ankle.png',
+      image: '/images/Foot-Ankle.jpg',
       conditions: ['Plantar Fasciitis', 'Ankle Sprain', 'Heel Pain', 'Achilles Injury'],
     },
   ],

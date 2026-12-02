@@ -1,6 +1,7 @@
-import { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import { createContext, lazy, Suspense, useCallback, useContext, useEffect, useState } from 'react';
 import { X } from 'lucide-react';
-import AppointmentForm from '../components/forms/AppointmentForm';
+
+const AppointmentForm = lazy(() => import('../components/forms/AppointmentForm'));
 
 const AppointmentModalContext = createContext(null);
 
@@ -75,12 +76,14 @@ export function AppointmentModalProvider({ children }) {
                 </p>
               )}
             </div>
-            <AppointmentForm
-              doctorName={modalState.doctor?.name}
-              doctorPhone={modalState.doctor?.phone || ''}
-              callAfterSubmit={modalState.callAfterSubmit}
-              onSuccess={closeModal}
-            />
+            <Suspense fallback={<div style={{ padding: '1rem 0' }}>Loading form...</div>}>
+              <AppointmentForm
+                doctorName={modalState.doctor?.name}
+                doctorPhone={modalState.doctor?.phone || ''}
+                callAfterSubmit={modalState.callAfterSubmit}
+                onSuccess={closeModal}
+              />
+            </Suspense>
           </div>
         </div>
       )}

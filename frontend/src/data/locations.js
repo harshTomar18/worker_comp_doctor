@@ -27,7 +27,7 @@ export const LOCATIONS = [
     about: {
       eyebrow: 'About This Service',
       title: 'Find a Workers Compensation Doctor Near Me in Queens for Your Work-Related Injury',
-      image: '/images/Workers-Compensation-Doctor-Near-Me-in-Queens.png',
+      image: '/images/Workers-Compensation-Doctor-Near-Me-in-Queens.jpg',
       paragraphs: [
         'A workplace injury can mess with everyday activities, make it tough to keep working comfortably and throw off your regular routine. It can happen in construction or transportation, healthcare or manufacturing, retail or an office environment. In any of them, an unexpected accident or repetitive physical activity can cause an injury that requires medical attention.',
         'Workplace injuries can involve different parts of the body, so they may need attention from different medical specialties. For certain musculoskeletal conditions, someone might need a Workers’ Compensation chiropractor. Another person may be looking for an orthopedic doctor because of fractures, joint injuries or ligament damage. In some cases, a pain management specialist, physical therapist, neurologist or another qualified professional may be relevant too.',
@@ -178,7 +178,7 @@ export const LOCATIONS = [
     about: {
       eyebrow: 'About Our Service',
       title: 'Need a Workers Comp Doctor Near Me in Brooklyn, New York?',
-      image: '/images/Workers-Comp-Doctor-Near-Me-in-Brooklyn.png',
+      image: '/images/Workers-Comp-Doctor-Near-Me-in-Brooklyn.jpg',
       paragraphs: [
         'Ordinary, everyday activities can get tougher than you’d expect after a workplace injury. People in construction, transportation, manufacturing, healthcare, retail, and office environments can all experience injuries that require professional medical attention.',
         'Different workplace injuries may need different types of healthcare professionals — a Workers Compensation chiropractor, orthopedic specialist, pain management physician, physical therapist, or neurologist.',
@@ -331,7 +331,7 @@ export const LOCATIONS = [
     about: {
       eyebrow: 'About Our Service',
       title: 'Helping You Find a Workers Compensation Doctor Near me in Bronx',
-      image: '/images/Workers-Comp-Doctor-Near-Me-in-Bronx.png',
+      image: '/images/Workers-Comp-Doctor-Near-Me-in-Bronx.jpg',
       paragraphs: [
         'Finding a doctor after a workplace injury shouldn’t be a complicated process. At WorkersCompDoctorNearMe.com, we help people who need medical care after work-related accidents connect with healthcare providers in the Bronx.',
         'Had a workplace injury in Fordham, Riverdale, Pelham Bay, Soundview, Morris Park, Kingsbridge, or one of the other Bronx neighborhoods? Contact us to talk about finding a healthcare provider near your location.',
@@ -475,7 +475,7 @@ export const LOCATIONS = [
     about: {
       eyebrow: 'About Our Specialty',
       title: 'Find Workers Compensation Doctors in Manhattan, New York',
-      image: '/images/Workers-Compensation-Doctors-in-Manhattan.png',
+      image: '/images/Workers-Compensation-Doctors-in-Manhattan.jpg',
       paragraphs: [
         'Healthcare providers across Manhattan offer a range of medical specialties for people with work-related injuries. It helps to see a provider who already knows how Workers’ Compensation cases work, since they can explain your medical care options.',
         'Workers Comp Doctor Near Me has provider profiles for healthcare professionals throughout Manhattan — including Midtown, Downtown Manhattan, Upper East Side, Upper West Side, Harlem, Chelsea, and surrounding neighborhoods.',
@@ -597,7 +597,7 @@ export const LOCATIONS = [
     about: {
       eyebrow: 'About Our Service',
       title: 'Trying to Find a Workers Comp Doctor Near Me in Staten Island?',
-      image: '/images/Workers-Compensation-Doctors-in-Manhattan.png',
+      image: '/images/Workers-Compensation-Doctors-in-Manhattan.jpg',
       paragraphs: [
         'One workplace injury can throw off everyday activities, your ability to keep working, and your regular routine. Finding a Workers’ Compensation doctor in Staten Island isn’t always simple, especially if different medical specialties and provider requirements are new territory for you.',
         'We assist with requests from individuals in St. George, Stapleton, New Dorp, Great Kills, Tottenville, Port Richmond, West Brighton, Eltingville, Annadale, Mariners Harbor, and surrounding neighborhoods.',
@@ -748,7 +748,7 @@ export const LOCATIONS = [
     about: {
       eyebrow: 'About Our Service',
       title: 'Helping You Find a Workers Compensation Doctor Near Me in Westchester',
-      image: '/images/Physical-Therapy-in-a-Modern-Clinic-1024x569.png',
+      image: '/images/Physical-Therapy-in-a-Modern-Clinic-1024x569.jpg',
       paragraphs: [
         'A workplace injury can create several challenges beyond the physical discomfort itself. Employees may have questions about where to seek medical attention, which healthcare professional can evaluate their injury, and how to navigate the medical requirements associated with a Workers’ Compensation claim.',
         'WorkersCompDoctorNearMe.com helps injured employees explore potential healthcare provider connections throughout Westchester County. We focus on understanding the basic details of your request, including your location, reported injury, and the kind of medical attention you are looking for.',
