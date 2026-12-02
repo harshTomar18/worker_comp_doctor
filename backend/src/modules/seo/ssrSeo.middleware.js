@@ -120,8 +120,9 @@ async function resolveRouteSeo(reqPath, siteUrl) {
 
   if (CORE_SEO[norm]) {
     let core = CORE_SEO[norm];
-    if (norm === '/' || norm === '/about-us/') {
-      const pageSlug = norm === '/' ? 'home' : 'about';
+    if (norm === '/' || norm === '/about-us/' || norm === '/specialty/') {
+      const pageSlug =
+        norm === '/' ? 'home' : norm === '/about-us/' ? 'about' : 'specialty';
       const dynamicPage = await PageContent.findOne({ slug: pageSlug }).select('data.seo').lean();
       if (dynamicPage?.data?.seo) {
         core = {

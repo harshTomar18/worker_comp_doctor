@@ -4,7 +4,7 @@ import { PAGE_CONTENT_DEFAULTS } from './pageContent.defaults.js';
 function assertValidSlug(slug) {
   const key = String(slug || '').toLowerCase().trim();
   if (!PAGE_CONTENT_DEFAULTS[key]) {
-    const err = new Error('Page slug must be "home" or "about".');
+    const err = new Error('Page slug must be "home", "about", or "specialty".');
     err.statusCode = 400;
     throw err;
   }

@@ -1,18 +1,34 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import SeoHead from '../../components/common/SeoHead';
 import { SPECIALTY_PAGE_DATA } from '../../data/pages';
 import { useAppointmentModal } from '../../context/AppointmentModalContext';
+import {
+  fetchPublicPageContent,
+  resolvePublicMedia,
+} from '../../services/publicContentService';
 
 export default function SpecialtyPage() {
   const { openModal } = useAppointmentModal();
+  const [pageData, setPageData] = useState(SPECIALTY_PAGE_DATA);
+
+  useEffect(() => {
+    fetchPublicPageContent('specialty')
+      .then((data) => {
+        if (data && typeof data === 'object') {
+          setPageData((prev) => ({ ...prev, ...data }));
+        }
+      })
+      .catch(() => {});
+  }, []);
 
   return (
     <>
       <SeoHead
-        title={SPECIALTY_PAGE_DATA.seo.title}
-        description={SPECIALTY_PAGE_DATA.seo.description}
-        canonical={SPECIALTY_PAGE_DATA.seo.canonical}
+        title={pageData.seo?.title || SPECIALTY_PAGE_DATA.seo.title}
+        description={pageData.seo?.description || SPECIALTY_PAGE_DATA.seo.description}
+        canonical={pageData.seo?.canonical || SPECIALTY_PAGE_DATA.seo.canonical}
       />
 
       <section className="page-banner">
@@ -22,15 +38,15 @@ export default function SpecialtyPage() {
             <span>/</span>
             <span>Specialty</span>
           </nav>
-          <span className="eyebrow eyebrow-dark">{SPECIALTY_PAGE_DATA.eyebrow}</span>
-          <h1>{SPECIALTY_PAGE_DATA.title}</h1>
-          <p>{SPECIALTY_PAGE_DATA.intro}</p>
+          <span className="eyebrow eyebrow-dark">{pageData.eyebrow}</span>
+          <h1>{pageData.title}</h1>
+          <p>{pageData.intro}</p>
         </div>
       </section>
 
-      {SPECIALTY_PAGE_DATA.items.map((item, idx) => (
+      {(pageData.items || []).map((item, idx) => (
         <section
-          key={item.id}
+          key={item.id || item.title || idx}
           className={`section ${idx % 2 === 0 ? 'section-surface' : ''}`}
         >
           <div
@@ -42,8 +58,8 @@ export default function SpecialtyPage() {
               <span className="eyebrow">{item.eyebrow}</span>
               <h2 className="mt-4 mb-4">{item.title}</h2>
               <p className="lead mb-4">{item.subtitle}</p>
-              {item.paragraphs.map((p) => (
-                <p key={p}>{p}</p>
+              {(item.paragraphs || []).map((p, pIdx) => (
+                <p key={pIdx}>{p}</p>
               ))}
               <div className="mt-6">
                 <button
@@ -58,7 +74,7 @@ export default function SpecialtyPage() {
             </div>
 
             <div className="media-frame">
-              <img src={item.image} alt={item.title} loading="lazy" />
+              <img src={resolvePublicMedia(item.image)} alt={item.title} loading="lazy" />
             </div>
           </div>
         </section>

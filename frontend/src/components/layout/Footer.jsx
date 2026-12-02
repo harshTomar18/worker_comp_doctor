@@ -4,6 +4,7 @@ import { Clock, Mail, MapPin, Phone } from 'lucide-react';
 import { FOOTER_QUICK_LINKS, NAV_LOCATIONS, SITE } from '../../data/site';
 import { useAppointmentModal } from '../../context/AppointmentModalContext';
 import { fetchPublicLocationPages } from '../../services/publicContentService';
+import SocialLinks from '../common/SocialLinks';
 
 const CURRENT_YEAR = new Date().getFullYear();
 
@@ -42,7 +43,7 @@ export default function Footer() {
               chiropractors, pain management specialists, and physical therapists across
               New York.
             </p>
-            <div className="mt-4">
+            <div className="footer-brand-actions mt-4">
               <button
                 type="button"
                 className="btn btn-primary btn-sm"
@@ -50,6 +51,7 @@ export default function Footer() {
               >
                 Request Help Finding a Doctor
               </button>
+              <SocialLinks variant="footer" />
             </div>
           </div>
 

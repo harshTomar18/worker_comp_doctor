@@ -128,9 +128,13 @@ export default function PageContentManager() {
     setSuccess('');
     try {
       await updateAdminPageContent(activeTab, data);
-      setSuccess(
-        `${activeTab === 'home' ? 'Home Page' : 'About Us Page'} content saved successfully.`
-      );
+      const label =
+        activeTab === 'home'
+          ? 'Home Page'
+          : activeTab === 'about'
+            ? 'About Us Page'
+            : 'Specialty Page';
+      setSuccess(`${label} content saved successfully.`);
     } catch (err) {
       setError(err.message || 'Failed to save changes.');
     } finally {
@@ -144,7 +148,7 @@ export default function PageContentManager() {
         <div>
           <h1>Page Content Manager</h1>
           <p className="admin-page-subtitle">
-            Edit Home Page and About Us Page headings, descriptions, cards, images, and SEO.
+            Edit Home Page, About Us Page, and Specialty Page headings, descriptions, cards, images, and SEO.
           </p>
         </div>
         <button
@@ -172,6 +176,13 @@ export default function PageContentManager() {
           onClick={() => setActiveTab('about')}
         >
           About Us Page
+        </button>
+        <button
+          type="button"
+          className={`admin-tab ${activeTab === 'specialty' ? 'active' : ''}`}
+          onClick={() => setActiveTab('specialty')}
+        >
+          Specialty Page
         </button>
       </div>
 
@@ -672,7 +683,7 @@ export default function PageContentManager() {
                 </button>
               </SectionCard>
             </>
-          ) : (
+          ) : activeTab === 'about' ? (
             <>
               <SectionCard title="1. Banner & Mission">
                 <div className="admin-form-grid">
@@ -874,9 +885,167 @@ export default function PageContentManager() {
                 ))}
               </SectionCard>
             </>
+          ) : (
+            <>
+              <SectionCard title="1. Specialty Banner">
+                <div className="admin-form-grid">
+                  <div className="admin-field">
+                    <label className="admin-label">Eyebrow</label>
+                    <input
+                      type="text"
+                      className="admin-input"
+                      value={data.eyebrow || ''}
+                      onChange={(e) => setNested(['eyebrow'], e.target.value)}
+                    />
+                  </div>
+                  <div className="admin-field">
+                    <label className="admin-label">Main Title (H1)</label>
+                    <input
+                      type="text"
+                      className="admin-input"
+                      value={data.title || ''}
+                      onChange={(e) => setNested(['title'], e.target.value)}
+                    />
+                  </div>
+                  <div className="admin-field admin-field-full">
+                    <label className="admin-label">Intro Description</label>
+                    <textarea
+                      rows={3}
+                      className="admin-textarea"
+                      value={data.intro || ''}
+                      onChange={(e) => setNested(['intro'], e.target.value)}
+                    />
+                  </div>
+                </div>
+              </SectionCard>
+
+              <SectionCard title="2. Specialty Sections">
+                {(data.items || []).map((item, idx) => (
+                  <div
+                    key={idx}
+                    style={{
+                      padding: '1rem',
+                      border: '1px solid var(--admin-border)',
+                      borderRadius: 'var(--admin-radius-sm)',
+                      marginBottom: '0.75rem',
+                      background: 'var(--admin-bg)',
+                    }}
+                  >
+                    <div
+                      style={{
+                        display: 'flex',
+                        justifyContent: 'space-between',
+                        alignItems: 'center',
+                        marginBottom: '0.5rem',
+                      }}
+                    >
+                      <strong style={{ fontSize: '0.85rem' }}>
+                        Specialty Section #{idx + 1}
+                      </strong>
+                      <button
+                        type="button"
+                        className="admin-btn admin-btn-danger admin-btn-sm"
+                        onClick={() =>
+                          setNested(
+                            ['items'],
+                            (data.items || []).filter((_, i) => i !== idx)
+                          )
+                        }
+                      >
+                        <Trash2 size={14} />
+                      </button>
+                    </div>
+                    <div className="admin-form-grid">
+                      <div className="admin-field">
+                        <label className="admin-label">Eyebrow</label>
+                        <input
+                          type="text"
+                          className="admin-input"
+                          value={item.eyebrow || ''}
+                          onChange={(e) =>
+                            setNested(['items', idx, 'eyebrow'], e.target.value)
+                          }
+                        />
+                      </div>
+                      <div className="admin-field">
+                        <label className="admin-label">Title</label>
+                        <input
+                          type="text"
+                          className="admin-input"
+                          value={item.title || ''}
+                          onChange={(e) =>
+                            setNested(['items', idx, 'title'], e.target.value)
+                          }
+                        />
+                      </div>
+                      <div className="admin-field admin-field-full">
+                        <label className="admin-label">Subtitle</label>
+                        <input
+                          type="text"
+                          className="admin-input"
+                          value={item.subtitle || ''}
+                          onChange={(e) =>
+                            setNested(['items', idx, 'subtitle'], e.target.value)
+                          }
+                        />
+                      </div>
+                      <div className="admin-field admin-field-full">
+                        <label className="admin-label">
+                          Paragraphs (separate paragraphs with a blank line)
+                        </label>
+                        <textarea
+                          rows={4}
+                          className="admin-textarea"
+                          value={(item.paragraphs || []).join('\n\n')}
+                          onChange={(e) =>
+                            setNested(
+                              ['items', idx, 'paragraphs'],
+                              e.target.value
+                                .split(/\n\s*\n/)
+                                .map((p) => p.trim())
+                                .filter(Boolean)
+                            )
+                          }
+                        />
+                      </div>
+                      <ImageField
+                        label="Section Image"
+                        value={item.image || ''}
+                        onChange={(url) => setNested(['items', idx, 'image'], url)}
+                        fullWidth
+                      />
+                    </div>
+                  </div>
+                ))}
+                <button
+                  type="button"
+                  className="admin-btn admin-btn-outline admin-btn-sm"
+                  onClick={() =>
+                    setNested(
+                      ['items'],
+                      [
+                        ...(data.items || []),
+                        {
+                          id: `specialty-${Date.now()}`,
+                          eyebrow: '',
+                          title: '',
+                          subtitle: '',
+                          paragraphs: [],
+                          image: '',
+                        },
+                      ]
+                    )
+                  }
+                >
+                  <Plus size={14} />
+                  <span>Add Specialty Section</span>
+                </button>
+              </SectionCard>
+            </>
           )}
 
-          <SectionCard title="Bottom CTA Banner">
+          {activeTab !== 'specialty' && (
+            <SectionCard title="Bottom CTA Banner">
             <div className="admin-form-grid">
               <div className="admin-field">
                 <label className="admin-label">CTA Heading</label>
@@ -907,6 +1076,7 @@ export default function PageContentManager() {
               </div>
             </div>
           </SectionCard>
+          )}
         </form>
       )}
     </div>

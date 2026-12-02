@@ -263,7 +263,71 @@ export const DEFAULT_ABOUT_CONTENT = {
   },
 };
 
+export const DEFAULT_SPECIALTY_CONTENT = {
+  seo: {
+    title: 'Workers Comp Doctor Near Me | Specialty',
+    description:
+      'Explore our specialized network of Physical Therapy, Pain Management, Chiropractic, and Orthopedic providers across New York for work-related injuries.',
+    canonical: 'https://workerscompdoctorsnearme.com/specialty/',
+  },
+  eyebrow: 'Top Doctor',
+  title: 'Our Specialized Network',
+  intro:
+    'Your health and mobility deserve a personalized approach. Our team connects you with providers who deliver comprehensive care focused on relieving pain, restoring movement, and improving your quality of life. Explore our specialties below to learn how we can help you recover, heal, and stay active.',
+  items: [
+    {
+      id: 'physical-therapy',
+      eyebrow: 'Personalized Rehabilitation for Faster Recovery',
+      title: 'Physical Therapy',
+      subtitle:
+        'Find experienced physical therapists dedicated to helping you heal, strengthen, and regain mobility after an injury.',
+      paragraphs: [
+        'Recovery doesn’t stop after diagnosis — physical therapy plays a critical role in restoring movement and preventing long-term complications. Workers Comp Doctors Near Me connects patients with licensed physical therapy providers across New York who specialize in post-injury rehabilitation and recovery care.',
+        'Whether you’re recovering from an auto accident, workplace injury, surgery, or chronic pain condition, our therapy partners provide customized rehabilitation programs focused on helping you return to daily life safely and confidently.',
+      ],
+      image: '/images/1.jpg',
+    },
+    {
+      id: 'pain-management',
+      eyebrow: 'Injury-Related Pain',
+      title: 'Pain Management',
+      subtitle:
+        'Get connected with experienced pain management specialists across New York who understand Workers’ Compensation.',
+      paragraphs: [
+        'At Workers Comp Doctors Near Me, we help injury victims quickly find trusted pain management doctors without the stress of long wait times or complicated scheduling. Whether you’re dealing with back pain, neck pain, nerve pain, or accident-related injuries, our network of board-certified specialists provides personalized care focused on recovery and long-term relief.',
+        'With same-week appointments available across New York, we make it easier to access the treatment you need after a workplace accident, auto accident, or personal injury.',
+      ],
+      image: '/images/2.jpg',
+    },
+    {
+      id: 'chiropractor',
+      eyebrow: 'Specialized Chiropractic Care After an Injury',
+      title: 'Chiropractor',
+      subtitle:
+        'Connect with top-rated chiropractors in New York for fast, effective treatment and recovery support.',
+      paragraphs: [
+        'After an accident or injury, chiropractic care can help restore mobility, reduce pain, and support your body’s natural healing process. Workers Comp Doctors Near Me helps patients quickly find experienced chiropractors who specialize in injury-related care, including Workers’ Comp and No-Fault cases.',
+        'Our network focuses on providing compassionate, non-invasive treatment for back pain, neck pain, whiplash, posture issues, and musculoskeletal injuries — all with convenient same-day scheduling options.',
+      ],
+      image: '/images/3.jpg',
+    },
+    {
+      id: 'orthopedics',
+      eyebrow: 'Trusted Orthopedic Specialists',
+      title: 'Orthopedics',
+      subtitle:
+        'Expert diagnosis and treatment for bone, joint, muscle, and injury-related conditions.',
+      paragraphs: [
+        'Workers Comp Doctors Near Me connects patients with leading orthopedic doctors who specialize in treating accident and workplace injuries. From fractures and torn ligaments to chronic joint pain and sports-related injuries, our specialists create customized treatment plans designed to restore movement and improve recovery outcomes.',
+        'We understand how overwhelming injury recovery can be, which is why we simplify the process with fast appointments, multiple convenient locations, and doctors experienced in Workers’ Compensation and No-Fault claims.',
+      ],
+      image: '/images/4.jpg',
+    },
+  ],
+};
+
 export const PAGE_CONTENT_DEFAULTS = {
   home: DEFAULT_HOME_CONTENT,
   about: DEFAULT_ABOUT_CONTENT,
+  specialty: DEFAULT_SPECIALTY_CONTENT,
 };

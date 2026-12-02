@@ -6,7 +6,7 @@ const pageContentSchema = new mongoose.Schema(
       type: String,
       required: true,
       unique: true,
-      enum: ['home', 'about'],
+      enum: ['home', 'about', 'specialty'],
       index: true,
     },
     data: {

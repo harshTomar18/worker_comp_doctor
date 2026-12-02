@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { Clock, Mail, MapPin, Phone } from 'lucide-react';
 import SeoHead from '../../components/common/SeoHead';
 import AppointmentForm from '../../components/forms/AppointmentForm';
+import SocialLinks from '../../components/common/SocialLinks';
 import { SITE } from '../../data/site';
 
 export default function ContactPage() {
@@ -77,6 +78,11 @@ export default function ContactPage() {
                   <div className="contact-info-value">{SITE.hours}</div>
                 </div>
               </div>
+            </div>
+
+            <div className="contact-social-row">
+              <span className="contact-info-label">Follow Us</span>
+              <SocialLinks variant="contact" showLabels />
             </div>
           </div>
 

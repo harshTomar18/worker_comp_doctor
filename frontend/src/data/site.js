@@ -11,7 +11,7 @@ export const SITE = {
   address: '244 Fifth Avenue, Suite M115, New York, N.Y. 10001',
   hours: 'Mon–Fri: 8:30 AM – 6:00 PM',
   social: {
-    instagram: 'https://www.instagram.com/nofaultdoctornearme/',
+    instagram: 'https://www.instagram.com/workerscompdoctorsnearme/',
     facebook: 'https://www.facebook.com/profile.php?id=61596960846664',
   },
   disclaimer:
