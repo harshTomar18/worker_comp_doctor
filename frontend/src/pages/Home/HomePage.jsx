@@ -77,7 +77,7 @@ export default function HomePage() {
 
   const marqueeProviders = useMemo(() => {
     const featured = providers.filter((p) => p.featured);
-    return featured.length > 0 ? featured : providers;
+    return (featured.length > 0 ? featured : providers).slice(0, 8);
   }, [providers]);
 
   const homeSchema = useMemo(
@@ -211,7 +211,12 @@ export default function HomePage() {
             {(pageData.specialties || []).map((spec, idx) => (
               <article key={spec.id || spec.title || idx} className="card card-hover specialty-card text-center">
                 <div className="specialty-card-photo">
-                  <img src={resolvePublicMedia(spec.image)} alt={spec.title} loading="lazy" />
+                  <img
+                    src={resolvePublicMedia(spec.image)}
+                    alt={spec.title}
+                    loading="lazy"
+                    decoding="async"
+                  />
                 </div>
                 <h3>{spec.title}</h3>
                 <p>{spec.description}</p>
@@ -248,7 +253,12 @@ export default function HomePage() {
             {(pageData.bodyInjuries || []).map((item, idx) => (
               <article key={item.title || idx} className="card card-hover specialty-card">
                 <div className="injury-card-media">
-                  <img src={resolvePublicMedia(item.image)} alt={item.title} loading="lazy" />
+                  <img
+                    src={resolvePublicMedia(item.image)}
+                    alt={item.title}
+                    loading="lazy"
+                    decoding="async"
+                  />
                 </div>
                 <h3>{item.title}</h3>
                 <p>{item.description}</p>

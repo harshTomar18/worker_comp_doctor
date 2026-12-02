@@ -64,7 +64,9 @@ export default function LanguageSwitcher({ variant = 'topbar' }) {
   const [lang, setLang] = useState(getStoredLanguage);
 
   useEffect(() => {
-    ensureGoogleTranslateElement();
+    if (getStoredLanguage() === 'es') {
+      ensureGoogleTranslateElement();
+    }
   }, []);
 
   const applyLanguage = (nextLang) => {

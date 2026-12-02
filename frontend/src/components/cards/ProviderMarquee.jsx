@@ -41,8 +41,14 @@ export default function ProviderMarquee({ providers }) {
       rafId = window.requestAnimationFrame(step);
     };
 
-    rafId = window.requestAnimationFrame(step);
-    return () => window.cancelAnimationFrame(rafId);
+    const startTimer = window.setTimeout(() => {
+      rafId = window.requestAnimationFrame(step);
+    }, 900);
+
+    return () => {
+      window.clearTimeout(startTimer);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
   }, [paused, providers.length, repeatCount]);
 
   const scrollByCard = (direction) => {
