@@ -4,8 +4,10 @@ import { requireRole } from '../../middleware/rbac.js';
 import * as controller from './sitemap.controller.js';
 
 export const publicSitemapRouter = Router();
+publicSitemapRouter.get('/sitemap.xsl', controller.getXsl);
 publicSitemapRouter.get('/sitemap.xml', controller.getXml);
 publicSitemapRouter.get('/api/sitemap.xml', controller.getXml);
+publicSitemapRouter.get('/sitemap-:type.xml', controller.getSubXml);
 publicSitemapRouter.get('/llms.txt', controller.getLlmsTxt);
 
 export const adminSitemapRouter = Router();

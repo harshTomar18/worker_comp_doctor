@@ -12,6 +12,24 @@ export async function getXml(req, res, next) {
   }
 }
 
+export async function getSubXml(req, res, next) {
+  try {
+    const siteUrl =
+      process.env.SITE_URL || `${req.protocol}://${req.get('host')}`;
+    const xml = await service.generateSubSitemapXml(req.params.type, siteUrl);
+    if (!xml) return next();
+    res.set('Content-Type', 'application/xml; charset=utf-8');
+    res.send(xml);
+  } catch (err) {
+    next(err);
+  }
+}
+
+export function getXsl(_req, res) {
+  res.set('Content-Type', 'application/xslt+xml; charset=utf-8');
+  res.send(service.generateSitemapXsl());
+}
+
 export async function getLlmsTxt(req, res, next) {
   try {
     const siteUrl =
