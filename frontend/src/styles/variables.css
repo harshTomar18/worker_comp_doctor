@@ -1,0 +1,78 @@
+:root {
+  /* Brand & Healthcare Palette (Matched to WorkersCompDoctorsNearMe.com Logo) */
+  --color-primary: #0b2545;
+  --color-primary-dark: #071a33;
+  --color-primary-light: #005eb8;
+  --color-secondary: #1e8e3e;
+  --color-secondary-dark: #167431;
+  --color-secondary-soft: #e9f7ec;
+  --color-accent: #57b947;
+  --color-accent-dark: #3d9430;
+  --color-accent-soft: #eaf4ff;
+
+  /* Neutral Surfaces & Text */
+  --color-bg: #f4f8fc;
+  --color-surface: #ffffff;
+  --color-surface-alt: #ecf3fa;
+  --color-border: #d5e2ee;
+  --color-border-light: #e4edf5;
+
+  --color-text: #1e344d;
+  --color-text-strong: #0b2545;
+  --color-text-muted: #5a7188;
+  --color-text-inverse: #ffffff;
+
+  /* Status Colors */
+  --color-success: #1e8e3e;
+  --color-success-bg: #e9f7ec;
+  --color-error: #c53030;
+  --color-error-bg: #fff5f5;
+  --color-warning: #b7791f;
+
+  /* Typography */
+  --font-heading: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Type Scale */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: 2.375rem;
+  --text-5xl: 3rem;
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-pill: 9999px;
+
+  /* Shadows */
+  --shadow-xs: 0 1px 2px rgba(11, 37, 69, 0.05);
+  --shadow-sm: 0 2px 8px rgba(11, 37, 69, 0.06);
+  --shadow-md: 0 8px 24px rgba(11, 37, 69, 0.08);
+  --shadow-lg: 0 16px 40px rgba(11, 37, 69, 0.12);
+
+  /* Layout */
+  --container-max: 1240px;
+  --header-height: 76px;
+  --transition-fast: 150ms ease;
+  --transition-base: 220ms ease;
+}

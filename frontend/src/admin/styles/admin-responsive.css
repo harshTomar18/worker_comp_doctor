@@ -1,0 +1,56 @@
+@media (max-width: 1180px) {
+  .admin-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .admin-dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .admin-sidebar {
+    transform: translateX(-100%);
+    width: var(--admin-sidebar-width);
+  }
+
+  .admin-shell-mobile-open .admin-sidebar {
+    transform: translateX(0);
+  }
+
+  .admin-shell-mobile-open .admin-sidebar-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(11, 37, 69, 0.45);
+    z-index: 150;
+  }
+
+  .admin-main,
+  .admin-shell-collapsed .admin-main {
+    margin-left: 0;
+  }
+
+  .admin-mobile-toggle {
+    display: inline-flex;
+  }
+
+  .admin-desktop-collapse {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .admin-content {
+    padding: 1rem;
+  }
+
+  .admin-stats-grid,
+  .admin-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-header {
+    padding: 0 1rem;
+  }
+}

@@ -1,0 +1,15 @@
+# WorkersCompDoctorsNearMe.com
+
+> Connecting injured workers across New York City, Queens, Brooklyn, Bronx, Manhattan, Staten Island, and Westchester with board-certified Workers' Compensation doctors and specialists.
+
+## Core Pages
+- [Home](https://workerscompdoctorsnearme.com/)
+- [About Us](https://workerscompdoctorsnearme.com/about-us/)
+- [Provider Network](https://workerscompdoctorsnearme.com/provider-network/)
+- [Medical Specialties](https://workerscompdoctorsnearme.com/specialty/)
+- [Blogs](https://workerscompdoctorsnearme.com/blogs/)
+- [Contact Us](https://workerscompdoctorsnearme.com/contact-us/)
+- [Request An Appointment](https://workerscompdoctorsnearme.com/request-an-appointment/)
+
+## Sitemap
+- [XML Sitemap](https://workerscompdoctorsnearme.com/sitemap.xml)

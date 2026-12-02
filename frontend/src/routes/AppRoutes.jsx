@@ -1,0 +1,172 @@
+import { lazy, Suspense, useEffect } from 'react';
+import { Route, Routes, useLocation, useNavigate } from 'react-router-dom';
+import { fetchPublicRedirects } from '../services/publicContentService';
+import MainLayout from '../layouts/MainLayout';
+import PageLoader from '../components/common/PageLoader';
+import HomePage from '../pages/Home/HomePage';
+import { LOCATIONS } from '../data/locations';
+import { BLOG_POSTS } from '../data/blogs';
+import ProtectedAdminRoute from '../admin/components/ProtectedAdminRoute';
+
+const AboutPage = lazy(() => import('../pages/About/AboutPage'));
+const ProviderNetworkPage = lazy(() =>
+  import('../pages/Providers/ProviderNetworkPage')
+);
+const SpecialtyPage = lazy(() => import('../pages/Specialty/SpecialtyPage'));
+const LocationPage = lazy(() => import('../pages/Locations/LocationPage'));
+const BlogListPage = lazy(() => import('../pages/Blogs/BlogListPage'));
+const BlogDetailPage = lazy(() => import('../pages/Blogs/BlogDetailPage'));
+const ContactPage = lazy(() => import('../pages/Contact/ContactPage'));
+const RequestAppointmentPage = lazy(() =>
+  import('../pages/Contact/RequestAppointmentPage')
+);
+const ThankYouPage = lazy(() => import('../pages/Contact/ThankYouPage'));
+
+// Lazy-loaded Admin Panel
+const AdminLogin = lazy(() => import('../admin/pages/Login'));
+const AdminLayout = lazy(() => import('../admin/layouts/AdminLayout'));
+const AdminDashboard = lazy(() => import('../admin/pages/Dashboard'));
+const AdminProviderList = lazy(() =>
+  import('../admin/pages/Providers/ProviderList')
+);
+const AdminProviderForm = lazy(() =>
+  import('../admin/pages/Providers/ProviderForm')
+);
+const AdminAppointmentList = lazy(() =>
+  import('../admin/pages/Appointments/AppointmentList')
+);
+const AdminAppointmentDetail = lazy(() =>
+  import('../admin/pages/Appointments/AppointmentDetail')
+);
+const AdminBlogList = lazy(() => import('../admin/pages/Blogs/BlogList'));
+const AdminBlogForm = lazy(() => import('../admin/pages/Blogs/BlogForm'));
+const AdminCategoryList = lazy(() =>
+  import('../admin/pages/Categories/CategoryList')
+);
+const AdminLocationPageList = lazy(() =>
+  import('../admin/pages/LocationPages/LocationPageList')
+);
+const AdminLocationPageForm = lazy(() =>
+  import('../admin/pages/LocationPages/LocationPageForm')
+);
+const AdminFaqList = lazy(() => import('../admin/pages/FAQs/FaqList'));
+const AdminMasterData = lazy(() => import('../admin/pages/MasterData'));
+const AdminSitemapManager = lazy(() => import('../admin/pages/SitemapManager'));
+const AdminRedirectManager = lazy(() => import('../admin/pages/RedirectManager'));
+const AdminSettings = lazy(() => import('../admin/pages/Settings'));
+
+function ScrollToTop() {
+  const { pathname, search } = useLocation();
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (pathname.startsWith('/admin')) return;
+    const norm = pathname !== '/' && !pathname.endsWith('/') ? `${pathname}/` : pathname;
+    fetchPublicRedirects()
+      .then((rules) => {
+        if (!Array.isArray(rules)) return;
+        const match = rules.find(
+          (r) => r.fromPath === pathname || r.fromPath === norm
+        );
+        if (!match) return;
+        if (/^https?:\/\//i.test(match.toPath)) {
+          window.location.replace(match.toPath);
+        } else {
+          navigate(`${match.toPath}${search || ''}`, { replace: true });
+        }
+      })
+      .catch(() => {});
+  }, [pathname, search, navigate]);
+
+  return null;
+}
+
+export default function AppRoutes() {
+  return (
+    <>
+      <ScrollToTop />
+      <Suspense fallback={<PageLoader />}>
+        <Routes>
+          {/* Admin Routes */}
+          <Route path="/admin/login" element={<AdminLogin />} />
+          <Route element={<ProtectedAdminRoute />}>
+            <Route path="/admin" element={<AdminLayout />}>
+              <Route index element={<AdminDashboard />} />
+              <Route path="providers" element={<AdminProviderList />} />
+              <Route path="providers/new" element={<AdminProviderForm />} />
+              <Route path="providers/:id/edit" element={<AdminProviderForm />} />
+              <Route path="appointments" element={<AdminAppointmentList />} />
+              <Route path="appointments/:id" element={<AdminAppointmentDetail />} />
+              <Route path="blogs" element={<AdminBlogList />} />
+              <Route path="blogs/new" element={<AdminBlogForm />} />
+              <Route path="blogs/:id/edit" element={<AdminBlogForm />} />
+              <Route path="categories" element={<AdminCategoryList />} />
+              <Route path="location-pages" element={<AdminLocationPageList />} />
+              <Route path="location-pages/new" element={<AdminLocationPageForm />} />
+              <Route
+                path="location-pages/:id/edit"
+                element={<AdminLocationPageForm />}
+              />
+              <Route path="faqs" element={<AdminFaqList />} />
+              <Route path="master-data" element={<AdminMasterData />} />
+              <Route path="sitemap" element={<AdminSitemapManager />} />
+              <Route path="redirects" element={<AdminRedirectManager />} />
+              <Route path="settings" element={<AdminSettings />} />
+            </Route>
+          </Route>
+
+          {/* Public Website Routes */}
+          <Route element={<MainLayout />}>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/about-us" element={<AboutPage />} />
+            <Route path="/about-us/" element={<AboutPage />} />
+            <Route path="/provider-network" element={<ProviderNetworkPage />} />
+            <Route path="/provider-network/" element={<ProviderNetworkPage />} />
+            <Route path="/specialty" element={<SpecialtyPage />} />
+            <Route path="/specialty/" element={<SpecialtyPage />} />
+            <Route path="/blogs" element={<BlogListPage />} />
+            <Route path="/blogs/" element={<BlogListPage />} />
+            <Route path="/category/:categorySlug" element={<BlogListPage />} />
+            <Route path="/category/:categorySlug/" element={<BlogListPage />} />
+            <Route path="/contact-us" element={<ContactPage />} />
+            <Route path="/contact-us/" element={<ContactPage />} />
+            <Route
+              path="/request-an-appointment"
+              element={<RequestAppointmentPage />}
+            />
+            <Route
+              path="/request-an-appointment/"
+              element={<RequestAppointmentPage />}
+            />
+            <Route path="/thank-you" element={<ThankYouPage />} />
+            <Route path="/thank-you/" element={<ThankYouPage />} />
+
+            {LOCATIONS.map((loc) => (
+              <Route
+                key={loc.slug}
+                path={`/${loc.slug}/*`}
+                element={<LocationPage locationSlug={loc.slug} />}
+              />
+            ))}
+
+            {BLOG_POSTS.map((post) => (
+              <Route
+                key={post.slug}
+                path={`/${post.slug}/*`}
+                element={<BlogDetailPage post={post} />}
+              />
+            ))}
+
+            {/* Dynamic fallback for newly published blogs */}
+            <Route path="/:slug" element={<BlogDetailPage />} />
+            <Route path="/:slug/" element={<BlogDetailPage />} />
+          </Route>
+        </Routes>
+      </Suspense>
+    </>
+  );
+}

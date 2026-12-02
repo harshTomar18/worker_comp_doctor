@@ -1,0 +1,32 @@
+.admin-root {
+  --admin-bg: #f4f7fb;
+  --admin-surface: #ffffff;
+  --admin-surface-alt: #f8fafc;
+  --admin-sidebar-bg: #0b2545;
+  --admin-sidebar-hover: rgba(255, 255, 255, 0.08);
+  --admin-sidebar-active: #005eb8;
+  --admin-primary: #0b2545;
+  --admin-blue: #005eb8;
+  --admin-green: #1e8e3e;
+  --admin-green-dark: #167431;
+  --admin-danger: #c53030;
+  --admin-danger-bg: #fff5f5;
+  --admin-warning: #b7791f;
+  --admin-warning-bg: #fefcbf;
+  --admin-border: #e2e8f0;
+  --admin-text: #1e293b;
+  --admin-muted: #64748b;
+  --admin-sidebar-width: 274px;
+  --admin-sidebar-collapsed: 74px;
+  --admin-header-height: 64px;
+  --admin-radius: 10px;
+  --admin-radius-sm: 6px;
+  --admin-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+  --admin-shadow-md: 0 10px 25px rgba(15, 23, 42, 0.12);
+  --admin-transition: 180ms ease;
+
+  min-height: 100vh;
+  background-color: var(--admin-bg);
+  color: var(--admin-text);
+  font-family: var(--font-body);
+}
