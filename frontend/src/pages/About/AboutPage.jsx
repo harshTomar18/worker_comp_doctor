@@ -44,13 +44,23 @@ export default function AboutPage() {
   }, []);
 
   const mission = pageData.mission || DEFAULT_ABOUT_PAGE.mission;
+  let customSchema = null;
+  if (pageData.seo?.schemaJson) {
+    try {
+      customSchema = JSON.parse(pageData.seo.schemaJson);
+    } catch {
+      customSchema = null;
+    }
+  }
 
   return (
     <>
       <SeoHead
         title={pageData.seo?.title || ABOUT_DATA.seo.title}
         description={pageData.seo?.description || ABOUT_DATA.seo.description}
+        keywords={pageData.seo?.keywords || ''}
         canonical={pageData.seo?.canonical || ABOUT_DATA.seo.canonical}
+        schema={customSchema}
       />
 
       <section className="page-banner">

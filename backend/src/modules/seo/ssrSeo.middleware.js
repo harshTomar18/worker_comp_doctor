@@ -120,6 +120,7 @@ async function resolveRouteSeo(reqPath, siteUrl) {
 
   if (CORE_SEO[norm]) {
     let core = CORE_SEO[norm];
+    let customSchemaJson = '';
     if (norm === '/' || norm === '/about-us/' || norm === '/specialty/') {
       const pageSlug =
         norm === '/' ? 'home' : norm === '/about-us/' ? 'about' : 'specialty';
@@ -129,7 +130,15 @@ async function resolveRouteSeo(reqPath, siteUrl) {
           ...core,
           title: dynamicPage.data.seo.title || core.title,
           description: dynamicPage.data.seo.description || core.description,
+          keywords: dynamicPage.data.seo.keywords || core.keywords || '',
         };
+        if (dynamicPage.data.seo.schemaJson) {
+          try {
+            customSchemaJson = JSON.stringify(JSON.parse(dynamicPage.data.seo.schemaJson));
+          } catch {
+            customSchemaJson = '';
+          }
+        }
       }
     }
     const breadcrumbSchema =
@@ -152,12 +161,12 @@ async function resolveRouteSeo(reqPath, siteUrl) {
       statusCode: 200,
       title: core.title,
       description: core.description,
-      keywords: '',
+      keywords: core.keywords || '',
       robots: core.robots || 'index, follow',
       canonical: `${siteUrl}${norm}`,
       image: resolveAbsoluteImage('', siteUrl),
       ogType: 'website',
-      schemaJson: breadcrumbSchema,
+      schemaJson: customSchemaJson || breadcrumbSchema,
       noscriptHtml: `<main><h1>${escapeHtml(core.h1)}</h1><p>${escapeHtml(core.description)}</p></main>`,
     };
   }

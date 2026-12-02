@@ -43,6 +43,18 @@
 .admin-table-actions {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
+  gap: 0.4rem;
   white-space: nowrap;
+}
+
+.admin-table-actions .admin-btn-sm {
+  min-width: 34px;
+  min-height: 34px;
+  padding: 0.4rem;
+}
+
+.admin-table-actions svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
 }

@@ -1,10 +1,85 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Plus, Save, Trash2, Upload } from 'lucide-react';
+import { Plus, Save, Sparkles, Trash2, Upload } from 'lucide-react';
+import { SITE } from '../../data/site';
 import { resolveMediaUrl, uploadAdminImage } from '../services/adminApi';
 import {
   getAdminPageContent,
   updateAdminPageContent,
 } from '../services/pageContentApi';
+
+function buildDefaultSchema(tab, data) {
+  const baseOrg = {
+    '@type': 'MedicalOrganization',
+    name: SITE.name,
+    url: SITE.domain,
+    telephone: SITE.phoneDisplay,
+    email: SITE.email,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: '244 Fifth Avenue, Suite M115',
+      addressLocality: 'New York',
+      addressRegion: 'NY',
+      postalCode: '10001',
+      addressCountry: 'US',
+    },
+    sameAs: [SITE.social?.instagram, SITE.social?.facebook].filter(Boolean),
+  };
+
+  if (tab === 'home') {
+    return JSON.stringify(
+      {
+        '@context': 'https://schema.org',
+        '@graph': [
+          baseOrg,
+          {
+            '@type': 'WebSite',
+            name: SITE.name,
+            url: data?.seo?.canonical || `${SITE.domain}/`,
+            description: data?.seo?.description || '',
+          },
+        ],
+      },
+      null,
+      2
+    );
+  }
+
+  if (tab === 'about') {
+    return JSON.stringify(
+      {
+        '@context': 'https://schema.org',
+        '@type': 'AboutPage',
+        name: data?.seo?.title || data?.mission?.title || 'About Us',
+        description: data?.seo?.description || '',
+        url: data?.seo?.canonical || `${SITE.domain}/about-us/`,
+        mainEntity: baseOrg,
+      },
+      null,
+      2
+    );
+  }
+
+  return JSON.stringify(
+    {
+      '@context': 'https://schema.org',
+      '@type': 'MedicalWebPage',
+      name: data?.seo?.title || data?.title || 'Medical Specialties',
+      description: data?.seo?.description || '',
+      url: data?.seo?.canonical || `${SITE.domain}/specialty/`,
+      mainEntity: {
+        '@type': 'ItemList',
+        itemListElement: (data?.items || []).map((item, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          name: item.title,
+          description: item.subtitle,
+        })),
+      },
+    },
+    null,
+    2
+  );
+}
 
 function ImageField({ label, value, onChange, fullWidth = false }) {
   const [uploading, setUploading] = useState(false);
@@ -123,9 +198,20 @@ export default function PageContentManager() {
   const handleSave = async (e) => {
     e.preventDefault();
     if (!data) return;
-    setSaving(true);
     setError('');
     setSuccess('');
+
+    const rawSchema = data.seo?.schemaJson;
+    if (rawSchema && rawSchema.trim()) {
+      try {
+        JSON.parse(rawSchema);
+      } catch {
+        setError('Schema Markup (JSON-LD) contains invalid JSON. Please fix or re-generate it.');
+        return;
+      }
+    }
+
+    setSaving(true);
     try {
       await updateAdminPageContent(activeTab, data);
       const label =
@@ -214,12 +300,56 @@ export default function PageContentManager() {
                 />
               </div>
               <div className="admin-field admin-field-full">
+                <label className="admin-label">SEO Keywords (comma separated)</label>
+                <input
+                  type="text"
+                  className="admin-input"
+                  placeholder="workers comp doctor near me, nyc work injury doctor, ..."
+                  value={data.seo?.keywords || ''}
+                  onChange={(e) => setNested(['seo', 'keywords'], e.target.value)}
+                />
+              </div>
+              <div className="admin-field admin-field-full">
                 <label className="admin-label">Meta Description</label>
                 <textarea
                   rows={2}
                   className="admin-textarea"
                   value={data.seo?.description || ''}
                   onChange={(e) => setNested(['seo', 'description'], e.target.value)}
+                />
+              </div>
+              <div className="admin-field admin-field-full">
+                <div
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    gap: 8,
+                    marginBottom: 4,
+                  }}
+                >
+                  <label className="admin-label" style={{ margin: 0 }}>
+                    Schema Markup (JSON-LD)
+                  </label>
+                  <button
+                    type="button"
+                    className="admin-btn admin-btn-outline admin-btn-sm"
+                    onClick={() => {
+                      setError('');
+                      setNested(['seo', 'schemaJson'], buildDefaultSchema(activeTab, data));
+                    }}
+                  >
+                    <Sparkles size={14} />
+                    <span>Generate Schema</span>
+                  </button>
+                </div>
+                <textarea
+                  rows={6}
+                  className="admin-textarea"
+                  style={{ fontFamily: 'monospace', fontSize: '0.8rem' }}
+                  placeholder='Click "Generate Schema" or paste valid JSON-LD here...'
+                  value={data.seo?.schemaJson || ''}
+                  onChange={(e) => setNested(['seo', 'schemaJson'], e.target.value)}
                 />
               </div>
             </div>

@@ -80,8 +80,15 @@ export default function HomePage() {
     return (featured.length > 0 ? featured : providers).slice(0, 8);
   }, [providers]);
 
-  const homeSchema = useMemo(
-    () => ({
+  const homeSchema = useMemo(() => {
+    if (pageData.seo?.schemaJson) {
+      try {
+        return JSON.parse(pageData.seo.schemaJson);
+      } catch {
+        // fallback to default schema
+      }
+    }
+    return {
       '@context': 'https://schema.org',
       '@type': 'MedicalOrganization',
       name: SITE.name,
@@ -96,15 +103,15 @@ export default function HomePage() {
         postalCode: '10001',
         addressCountry: 'US',
       },
-    }),
-    []
-  );
+    };
+  }, [pageData.seo?.schemaJson]);
 
   return (
     <>
       <SeoHead
         title={pageData.seo?.title || HOME_DATA.seo.title}
         description={pageData.seo?.description || HOME_DATA.seo.description}
+        keywords={pageData.seo?.keywords || ''}
         canonical={pageData.seo?.canonical || HOME_DATA.seo.canonical}
         schema={homeSchema}
       />

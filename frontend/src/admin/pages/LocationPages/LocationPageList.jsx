@@ -274,20 +274,22 @@ export default function LocationPageList() {
                           className="admin-btn admin-btn-outline admin-btn-sm"
                           title="View live page"
                         >
-                          <ExternalLink size={14} />
+                          <ExternalLink size={18} />
                         </a>
                         <Link
                           to={`/admin/location-pages/${item._id}/edit`}
                           className="admin-btn admin-btn-outline admin-btn-sm"
+                          title="Edit page"
                         >
-                          <Edit2 size={14} />
+                          <Edit2 size={18} />
                         </Link>
                         <button
                           type="button"
                           className="admin-btn admin-btn-danger admin-btn-sm"
+                          title="Delete page"
                           onClick={() => setDeleteTarget(item)}
                         >
-                          <Trash2 size={14} />
+                          <Trash2 size={18} />
                         </button>
                       </div>
                     </td>

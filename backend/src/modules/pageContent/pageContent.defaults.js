@@ -4,6 +4,8 @@ export const DEFAULT_HOME_CONTENT = {
     description:
       'Looking for a Workers Comp Doctor Near Me? WorkersCompDoctorNearMe.com helps injured workers connect with orthopedic specialists, chiropractors, pain management doctors, and physical therapists.',
     canonical: 'https://workerscompdoctorsnearme.com/',
+    keywords: '',
+    schemaJson: '',
   },
   hero: {
     eyebrow: 'Workers’ Compensation Doctor Connections',
@@ -183,6 +185,8 @@ export const DEFAULT_ABOUT_CONTENT = {
     description:
       'WorkersCompDoctorsNearMe.com helps injured workers explore healthcare providers across orthopedic, chiropractic, physical therapy, and pain management specialties.',
     canonical: 'https://workerscompdoctorsnearme.com/about-us/',
+    keywords: '',
+    schemaJson: '',
   },
   mission: {
     eyebrow: 'Our Mission',
@@ -269,6 +273,8 @@ export const DEFAULT_SPECIALTY_CONTENT = {
     description:
       'Explore our specialized network of Physical Therapy, Pain Management, Chiropractic, and Orthopedic providers across New York for work-related injuries.',
     canonical: 'https://workerscompdoctorsnearme.com/specialty/',
+    keywords: '',
+    schemaJson: '',
   },
   eyebrow: 'Top Doctor',
   title: 'Our Specialized Network',

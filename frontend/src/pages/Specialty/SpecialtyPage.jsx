@@ -23,12 +23,23 @@ export default function SpecialtyPage() {
       .catch(() => {});
   }, []);
 
+  let customSchema = null;
+  if (pageData.seo?.schemaJson) {
+    try {
+      customSchema = JSON.parse(pageData.seo.schemaJson);
+    } catch {
+      customSchema = null;
+    }
+  }
+
   return (
     <>
       <SeoHead
         title={pageData.seo?.title || SPECIALTY_PAGE_DATA.seo.title}
         description={pageData.seo?.description || SPECIALTY_PAGE_DATA.seo.description}
+        keywords={pageData.seo?.keywords || ''}
         canonical={pageData.seo?.canonical || SPECIALTY_PAGE_DATA.seo.canonical}
+        schema={customSchema}
       />
 
       <section className="page-banner">
