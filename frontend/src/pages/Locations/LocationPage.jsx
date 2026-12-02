@@ -198,8 +198,8 @@ export default function LocationPage({ locationSlug }) {
 
           <div className="grid grid-4">
             {locationData.conditions.map((cond) => (
-              <article key={cond.title} className="card">
-                <h3 className="mb-2">{cond.title}</h3>
+              <article key={cond.title} className="card condition-card">
+                <h3>{cond.title}</h3>
                 <p className="text-muted">{cond.description}</p>
               </article>
             ))}

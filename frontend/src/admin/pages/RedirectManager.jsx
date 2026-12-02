@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Edit2, Plus, Trash2, X } from 'lucide-react';
+import { Download, Edit2, Plus, Trash2, X } from 'lucide-react';
 import ConfirmDialog from '../components/ConfirmDialog';
 import Pagination from '../components/Pagination';
 import SearchFilter from '../components/SearchFilter';
@@ -9,6 +9,15 @@ import {
   listRedirects,
   updateRedirect,
 } from '../services/redirectApi';
+import { exportToCsv } from '../utils/csvUtils';
+
+const REDIRECT_EXPORT_COLUMNS = [
+  { key: 'fromPath', label: 'From Path' },
+  { key: 'toPath', label: 'To Path' },
+  { key: 'statusCode', label: 'Status Code' },
+  { key: 'notes', label: 'Notes' },
+  { key: 'isActive', label: 'Active' },
+];
 
 const INITIAL_FORM = {
   fromPath: '',
@@ -131,10 +140,23 @@ export default function RedirectManager() {
             Manage server-side SEO redirects for old or changed URLs. Active rules execute immediately before page rendering.
           </p>
         </div>
-        <button type="button" className="admin-btn admin-btn-primary" onClick={openAddModal}>
-          <Plus size={16} aria-hidden="true" />
-          Add Redirect
-        </button>
+        <div className="admin-filter-group">
+          <button
+            type="button"
+            className="admin-btn admin-btn-outline"
+            onClick={async () => {
+              const res = await listRedirects({ page: 1, limit: 1000, search, status });
+              exportToCsv('redirects', REDIRECT_EXPORT_COLUMNS, res.items || items);
+            }}
+          >
+            <Download size={16} aria-hidden="true" />
+            Export CSV
+          </button>
+          <button type="button" className="admin-btn admin-btn-primary" onClick={openAddModal}>
+            <Plus size={16} aria-hidden="true" />
+            Add Redirect
+          </button>
+        </div>
       </div>
 
       {error && <div className="admin-alert admin-alert-error">{error}</div>}

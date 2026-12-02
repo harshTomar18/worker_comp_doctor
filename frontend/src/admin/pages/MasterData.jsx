@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Edit2, Plus, Trash2, X } from 'lucide-react';
+import { Download, Edit2, Plus, Trash2, X } from 'lucide-react';
 import ConfirmDialog from '../components/ConfirmDialog';
 import {
   createMasterItem,
@@ -7,6 +7,16 @@ import {
   listMasterItems,
   updateMasterItem,
 } from '../services/masterApi';
+import { exportToCsv } from '../utils/csvUtils';
+
+const MASTER_EXPORT_COLUMNS = [
+  { key: 'type', label: 'Type' },
+  { key: 'name', label: 'Name' },
+  { key: 'city', label: 'City' },
+  { key: 'state', label: 'State' },
+  { key: 'displayOrder', label: 'Display Order' },
+  { key: 'isActive', label: 'Active' },
+];
 
 const INITIAL_FORM = {
   name: '',
@@ -151,10 +161,20 @@ export default function MasterData() {
             Manage Provider Specialties (Category) and Provider Locations (Borough, City, State) used across forms and filters.
           </p>
         </div>
-        <button type="button" className="admin-btn admin-btn-primary" onClick={openAddModal}>
-          <Plus size={16} aria-hidden="true" />
-          {isLocation ? 'Add Location' : 'Add Specialty'}
-        </button>
+        <div className="admin-filter-group">
+          <button
+            type="button"
+            className="admin-btn admin-btn-outline"
+            onClick={() => exportToCsv(`master-${activeTab}`, MASTER_EXPORT_COLUMNS, filtered)}
+          >
+            <Download size={16} aria-hidden="true" />
+            Export CSV
+          </button>
+          <button type="button" className="admin-btn admin-btn-primary" onClick={openAddModal}>
+            <Plus size={16} aria-hidden="true" />
+            {isLocation ? 'Add Location' : 'Add Specialty'}
+          </button>
+        </div>
       </div>
 
       {error && <div className="admin-alert admin-alert-error">{error}</div>}

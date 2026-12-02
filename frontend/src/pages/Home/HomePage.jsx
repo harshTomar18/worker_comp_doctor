@@ -189,7 +189,7 @@ export default function HomePage() {
 
           <div className="filter-bar" style={{ justifyContent: 'flex-end' }}>
             <Link to="/provider-network/" className="btn btn-outline">
-              Explore Full Network ({providers.length} Providers)
+              Explore Full Network 
               <ArrowRight size={16} aria-hidden="true" />
             </Link>
           </div>
@@ -283,9 +283,9 @@ export default function HomePage() {
 
           <div className="grid grid-3">
             {(pageData.whyChooseUs || []).map((item, idx) => (
-              <article key={item.title || idx} className="card">
+              <article key={item.title || idx} className="card why-choose-card">
                 <span className="step-number">{idx + 1}</span>
-                <h3 className="mb-4">{item.title}</h3>
+                <h3>{item.title}</h3>
                 <p className="text-muted">{item.description}</p>
               </article>
             ))}

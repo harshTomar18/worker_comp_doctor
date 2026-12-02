@@ -13,6 +13,7 @@ import {
 import SeoHead from '../../components/common/SeoHead';
 import FaqAccordion from '../../components/common/FaqAccordion';
 import { API_BASE_URL } from '../../config/apiConfig';
+import { SITE } from '../../data/site';
 import { fetchPublicMaster } from '../../services/publicContentService';
 import { formatUsPhone } from '../../utils/formValidation';
 
@@ -65,10 +66,26 @@ const ADVANTAGE_CARDS = [
 ];
 
 const PARTICIPATION_GUIDELINES = [
-  'Active New York State medical license and good standing with the NYS Workers’ Compensation Board (where applicable).',
-  'Experience treating workplace injuries, repetitive stress trauma, and motor vehicle accident (No-Fault) patients.',
-  'Dedicated front-desk or intake contact able to respond promptly to patient scheduling requests.',
-  'Accurate clinic address, phone number, specialty scope, and accepted insurance / case types.',
+  {
+    title: 'Active NYS Licensure & WCB Standing',
+    detail:
+      'Current New York State medical license and good standing with the NYS Workers’ Compensation Board (where applicable).',
+  },
+  {
+    title: 'Work Injury & No-Fault Experience',
+    detail:
+      'Proven clinical experience treating workplace injuries, repetitive strain trauma, and motor vehicle (No-Fault) claims.',
+  },
+  {
+    title: 'Responsive Intake & Scheduling',
+    detail:
+      'Dedicated front-desk or intake contact able to follow up promptly on patient appointment requests.',
+  },
+  {
+    title: 'Verified Clinic & Coverage Details',
+    detail:
+      'Accurate clinic address, direct phone number, specialty scope, and accepted insurance / case types.',
+  },
 ];
 
 const INSURANCE_OPTIONS = [
@@ -260,11 +277,11 @@ export default function ForDoctorsPage() {
             {SUPPORT_CARDS.map((item) => {
               const Icon = item.icon;
               return (
-                <article key={item.title} className="card">
+                <article key={item.title} className="card doctor-feature-card">
                   <div className="specialty-card-icon" aria-hidden="true">
-                    <Icon size={26} />
+                    <Icon size={22} />
                   </div>
-                  <h3 className="mb-2">{item.title}</h3>
+                  <h3>{item.title}</h3>
                   <p className="text-muted">{item.description}</p>
                 </article>
               );
@@ -286,11 +303,11 @@ export default function ForDoctorsPage() {
             {ADVANTAGE_CARDS.map((item) => {
               const Icon = item.icon;
               return (
-                <article key={item.title} className="card">
+                <article key={item.title} className="card doctor-feature-card">
                   <div className="specialty-card-icon" aria-hidden="true">
-                    <Icon size={24} />
+                    <Icon size={20} />
                   </div>
-                  <h3 className="mb-2">{item.title}</h3>
+                  <h3>{item.title}</h3>
                   <p className="text-muted">{item.description}</p>
                 </article>
               );
@@ -300,29 +317,46 @@ export default function ForDoctorsPage() {
       </section>
 
       <section className="section">
-        <div className="container split-layout">
-          <div>
-            <h2 className="mb-4">Provider Participation Guidelines</h2>
-            <p className="text-muted mb-6">
-              To maintain high clinical and service standards for injured workers, participating
-              clinics and specialists should meet the following criteria:
+        <div className="container split-layout split-layout-top">
+          <div className="guidelines-col">
+            <span className="eyebrow mb-3">Network Standards</span>
+            <h2 className="mb-3">Provider Participation Guidelines</h2>
+            <p className="text-muted mb-5" style={{ fontSize: 'var(--text-sm)' }}>
+              To ensure injured workers receive timely, reliable care, participating specialists and
+              clinics meet four core standards:
             </p>
             <ul className="guideline-list">
-              {PARTICIPATION_GUIDELINES.map((line) => (
-                <li key={line} className="guideline-item">
-                  <CheckCircle2 size={20} className="guideline-icon" aria-hidden="true" />
-                  <span>{line}</span>
+              {PARTICIPATION_GUIDELINES.map((item) => (
+                <li key={item.title} className="guideline-item">
+                  <CheckCircle2 size={18} className="guideline-icon" aria-hidden="true" />
+                  <span>
+                    <span className="guideline-title">{item.title}:</span>{' '}
+                    <span className="guideline-detail">{item.detail}</span>
+                  </span>
                 </li>
               ))}
             </ul>
 
-            <div className="card">
-              <h3 className="mb-2">Need Assistance With Group Enrollment?</h3>
+            <div className="card guidelines-card-accent">
+              <h3 className="mb-2">Onboarding a Multi-Location Group?</h3>
               <p className="text-muted">
-                Multi-location medical groups or practices onboarding several physicians at once
-                can include clinic count and specialty notes in the application form, and our team
-                will coordinate a single streamlined setup.
+                If your practice has multiple offices or physicians, note your clinic count and
+                specialties in the form and our provider relations team will set up your group
+                listing together.
               </p>
+            </div>
+
+            <div className="guidelines-meta-row">
+              <div className="guidelines-meta-card">
+                <div className="guidelines-meta-label">Review Turnaround</div>
+                <div className="guidelines-meta-value">1–2 Business Days</div>
+              </div>
+              <div className="guidelines-meta-card">
+                <div className="guidelines-meta-label">Provider Support</div>
+                <div className="guidelines-meta-value">
+                  <a href={SITE.phoneHref}>{SITE.phoneDisplay}</a>
+                </div>
+              </div>
             </div>
           </div>
 

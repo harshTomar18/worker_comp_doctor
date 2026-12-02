@@ -28,3 +28,10 @@ export function deleteProvider(id) {
     method: 'DELETE',
   });
 }
+
+export function importProviders(rows) {
+  return apiRequest('/api/admin/providers/import', {
+    method: 'POST',
+    body: JSON.stringify({ rows }),
+  });
+}

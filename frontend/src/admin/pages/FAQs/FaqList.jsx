@@ -1,9 +1,20 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Edit2, Plus, Trash2 } from 'lucide-react';
+import { Download, Edit2, Plus, Trash2 } from 'lucide-react';
 import SearchFilter from '../../components/SearchFilter';
 import ConfirmDialog from '../../components/ConfirmDialog';
 import RichTextEditor from '../../components/RichTextEditor';
 import { createFaq, deleteFaq, listFaqs, updateFaq } from '../../services/faqApi';
+import { exportToCsv } from '../../utils/csvUtils';
+
+const FAQ_EXPORT_COLUMNS = [
+  { key: 'question', label: 'Question' },
+  { key: 'answer', label: 'Answer' },
+  { key: 'category', label: 'Category' },
+  { key: 'locationSlug', label: 'Location Slug' },
+  { key: 'displayOrder', label: 'Display Order' },
+  { key: 'isActive', label: 'Active' },
+  { key: 'schemaEligible', label: 'Schema Eligible' },
+];
 
 const INITIAL_FORM = {
   question: '',
@@ -110,6 +121,14 @@ export default function FaqList() {
             Manage FAQs, display order, location assignment, and JSON-LD schema eligibility.
           </p>
         </div>
+        <button
+          type="button"
+          className="admin-btn admin-btn-outline"
+          onClick={() => exportToCsv('faqs', FAQ_EXPORT_COLUMNS, items)}
+        >
+          <Download size={16} aria-hidden="true" />
+          Export CSV
+        </button>
       </div>
 
       {error && <div className="admin-alert admin-alert-error">{error}</div>}

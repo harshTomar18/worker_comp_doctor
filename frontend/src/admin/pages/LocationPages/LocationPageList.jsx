@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Edit2, ExternalLink, Plus, Trash2 } from 'lucide-react';
+import { Download, Edit2, ExternalLink, Plus, Trash2 } from 'lucide-react';
 import SearchFilter from '../../components/SearchFilter';
 import Pagination from '../../components/Pagination';
 import ConfirmDialog from '../../components/ConfirmDialog';
@@ -10,6 +10,17 @@ import {
   updateLocationPage,
 } from '../../services/locationPageApi';
 import { listMasterItems } from '../../services/masterApi';
+import { exportToCsv } from '../../utils/csvUtils';
+
+const LOCATION_EXPORT_COLUMNS = [
+  { key: 'name', label: 'Name' },
+  { key: 'slug', label: 'Slug' },
+  { key: 'path', label: 'Path' },
+  { key: 'status', label: 'Status' },
+  { key: 'isActive', label: 'Active' },
+  { key: 'seo', label: 'SEO Title', format: (r) => r.seo?.title || '' },
+  { key: 'seo', label: 'SEO Description', format: (r) => r.seo?.description || '' },
+];
 
 const PAGE_LIMIT = 20;
 
@@ -86,6 +97,24 @@ export default function LocationPageList() {
     }
   };
 
+  const handleExport = async () => {
+    setError('');
+    try {
+      const res = await listLocationPages({
+        page: 1,
+        limit: 1000,
+        search,
+        status,
+        location: locationFilter,
+        visibility,
+        sort,
+      });
+      exportToCsv('location-pages', LOCATION_EXPORT_COLUMNS, res.items || items);
+    } catch (err) {
+      setError(err.message || 'Failed to export location pages.');
+    }
+  };
+
   return (
     <div>
       <div className="admin-page-head">
@@ -95,10 +124,20 @@ export default function LocationPageList() {
             Manage SEO, hero, content, FAQs, and internal links for borough landing pages.
           </p>
         </div>
-        <Link to="/admin/location-pages/new" className="admin-btn admin-btn-primary">
-          <Plus size={16} aria-hidden="true" />
-          Add Location Page
-        </Link>
+        <div className="admin-filter-group">
+          <button
+            type="button"
+            className="admin-btn admin-btn-outline"
+            onClick={handleExport}
+          >
+            <Download size={16} aria-hidden="true" />
+            Export CSV
+          </button>
+          <Link to="/admin/location-pages/new" className="admin-btn admin-btn-primary">
+            <Plus size={16} aria-hidden="true" />
+            Add Location Page
+          </Link>
+        </div>
       </div>
 
       {error && <div className="admin-alert admin-alert-error">{error}</div>}
@@ -190,7 +229,7 @@ export default function LocationPageList() {
                   <th>S.No.</th>
                   <th>Location</th>
                   <th>URL Slug</th>
-                  <th>FAQs / Links</th>
+                
                   <th>Updated</th>
                   <th>Status</th>
                   <th>Actions</th>
@@ -207,9 +246,7 @@ export default function LocationPageList() {
                     <td>
                       <code>/{item.slug}/</code>
                     </td>
-                    <td>
-                      {(item.faqs || []).length} FAQs · {(item.internalLinks || []).length} Links
-                    </td>
+                    
                     <td>
                       {item.updatedAt || item.createdAt
                         ? new Date(item.updatedAt || item.createdAt).toLocaleString()

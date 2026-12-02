@@ -1,12 +1,31 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { Eye } from 'lucide-react';
+import { Download, Eye } from 'lucide-react';
 import SearchFilter from '../../components/SearchFilter';
 import Pagination from '../../components/Pagination';
 import {
   listAppointments,
   updateAppointmentStatus,
 } from '../../services/appointmentApi';
+import { exportToCsv } from '../../utils/csvUtils';
+
+const APPOINTMENT_EXPORT_COLUMNS = [
+  { key: 'name', label: 'Patient Name' },
+  { key: 'phone', label: 'Phone' },
+  { key: 'email', label: 'Email' },
+  { key: 'zipCode', label: 'ZIP Code' },
+  { key: 'accidentDate', label: 'Accident Date' },
+  { key: 'hasAttorney', label: 'Has Attorney' },
+  { key: 'doctorName', label: 'Doctor Name' },
+  { key: 'doctorPhone', label: 'Doctor Phone' },
+  { key: 'message', label: 'Message' },
+  { key: 'status', label: 'Status' },
+  {
+    key: 'createdAt',
+    label: 'Submitted At',
+    format: (r) => (r.createdAt ? new Date(r.createdAt).toISOString() : ''),
+  },
+];
 
 const STATUS_BADGE = {
   pending: 'admin-badge-warning',
@@ -62,6 +81,16 @@ export default function AppointmentList() {
     }
   };
 
+  const handleExport = async () => {
+    setError('');
+    try {
+      const res = await listAppointments({ page: 1, limit: 1000, search, status, date });
+      exportToCsv('appointments', APPOINTMENT_EXPORT_COLUMNS, res.items || items);
+    } catch (err) {
+      setError(err.message || 'Failed to export appointments.');
+    }
+  };
+
   return (
     <div>
       <div className="admin-page-head">
@@ -71,6 +100,14 @@ export default function AppointmentList() {
             Review patient inquiries, track status transitions, and manage bookings.
           </p>
         </div>
+        <button
+          type="button"
+          className="admin-btn admin-btn-outline"
+          onClick={handleExport}
+        >
+          <Download size={16} aria-hidden="true" />
+          Export CSV
+        </button>
       </div>
 
       {error && <div className="admin-alert admin-alert-error">{error}</div>}

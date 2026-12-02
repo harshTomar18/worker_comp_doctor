@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Eye, Trash2, X } from 'lucide-react';
+import { Download, Eye, Trash2, X } from 'lucide-react';
 import ConfirmDialog from '../components/ConfirmDialog';
 import Pagination from '../components/Pagination';
 import SearchFilter from '../components/SearchFilter';
@@ -8,6 +8,25 @@ import {
   listDoctorInquiries,
   updateDoctorInquiry,
 } from '../services/doctorInquiryApi';
+import { exportToCsv } from '../utils/csvUtils';
+
+const INQUIRY_EXPORT_COLUMNS = [
+  { key: 'doctorName', label: 'Doctor Name' },
+  { key: 'clinicName', label: 'Clinic Name' },
+  { key: 'email', label: 'Email' },
+  { key: 'phone', label: 'Phone' },
+  { key: 'specialty', label: 'Specialty' },
+  { key: 'location', label: 'Location' },
+  { key: 'insuranceAccepted', label: 'Insurance Accepted' },
+  { key: 'notes', label: 'Notes' },
+  { key: 'status', label: 'Status' },
+  { key: 'adminNote', label: 'Admin Note' },
+  {
+    key: 'createdAt',
+    label: 'Submitted At',
+    format: (r) => (r.createdAt ? new Date(r.createdAt).toISOString() : ''),
+  },
+];
 
 const STATUS_OPTIONS = [
   { value: 'all', label: 'All' },
@@ -105,13 +124,27 @@ export default function DoctorInquiries() {
 
   return (
     <div className="admin-page">
-      <div className="admin-page-header">
+      <div className="admin-page-head">
         <div>
           <h1>Doctor &amp; Clinic Inquiries</h1>
-          <p className="admin-muted">
+          <p className="admin-page-subtitle">
             Review provider directory applications submitted from /for-doctors/.
           </p>
         </div>
+        <button
+          type="button"
+          className="admin-btn admin-btn-outline"
+          onClick={async () => {
+            const params = { page: 1, limit: 1000 };
+            if (search.trim()) params.search = search.trim();
+            if (statusFilter !== 'all') params.status = statusFilter;
+            const res = await listDoctorInquiries(params);
+            exportToCsv('doctor-inquiries', INQUIRY_EXPORT_COLUMNS, res.items || items);
+          }}
+        >
+          <Download size={16} aria-hidden="true" />
+          Export CSV
+        </button>
       </div>
 
       {error && <div className="admin-alert admin-alert-error">{error}</div>}

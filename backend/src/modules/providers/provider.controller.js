@@ -53,3 +53,12 @@ export async function remove(req, res, next) {
     return next(err);
   }
 }
+
+export async function bulkImport(req, res, next) {
+  try {
+    const data = await providerService.importProviders(req.body?.rows || []);
+    return res.json({ ok: true, data });
+  } catch (err) {
+    return next(err);
+  }
+}

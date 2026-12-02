@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { ExternalLink, Plus, RefreshCw, Trash2 } from 'lucide-react';
+import { Download, ExternalLink, Plus, RefreshCw, Trash2 } from 'lucide-react';
 import ConfirmDialog from '../components/ConfirmDialog';
 import {
   deleteSitemapEntry,
@@ -8,6 +8,17 @@ import {
   updateSitemapEntry,
   upsertSitemapEntry,
 } from '../services/sitemapApi';
+import { exportToCsv } from '../utils/csvUtils';
+
+const SITEMAP_EXPORT_COLUMNS = [
+  { key: 'path', label: 'Path' },
+  { key: 'label', label: 'Label' },
+  { key: 'source', label: 'Source' },
+  { key: 'priority', label: 'Priority' },
+  { key: 'changefreq', label: 'Change Frequency' },
+  { key: 'isActive', label: 'Active' },
+  { key: 'lastmod', label: 'Last Modified' },
+];
 
 const SOURCE_TABS = [
   { key: 'all', label: 'All URLs' },
@@ -139,6 +150,14 @@ export default function SitemapManager() {
           </p>
         </div>
         <div className="admin-filter-group">
+          <button
+            type="button"
+            className="admin-btn admin-btn-outline"
+            onClick={() => exportToCsv('sitemap-urls', SITEMAP_EXPORT_COLUMNS, filtered)}
+          >
+            <Download size={15} aria-hidden="true" />
+            Export CSV
+          </button>
           <button
             type="button"
             className="admin-btn admin-btn-outline"

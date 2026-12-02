@@ -12,5 +12,6 @@ adminProviderRouter.use(requireAuth);
 adminProviderRouter.get('/', controller.listAdmin);
 adminProviderRouter.get('/:id', controller.getOne);
 adminProviderRouter.post('/', requireRole('super_admin', 'admin', 'editor'), controller.create);
+adminProviderRouter.post('/import', requireRole('super_admin', 'admin', 'editor'), controller.bulkImport);
 adminProviderRouter.put('/:id', requireRole('super_admin', 'admin', 'editor'), controller.update);
 adminProviderRouter.delete('/:id', requireRole('super_admin', 'admin'), controller.remove);

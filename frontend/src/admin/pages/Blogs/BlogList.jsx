@@ -1,10 +1,21 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Edit2, ExternalLink, Plus, Trash2 } from 'lucide-react';
+import { Download, Edit2, ExternalLink, Plus, Trash2 } from 'lucide-react';
 import SearchFilter from '../../components/SearchFilter';
 import Pagination from '../../components/Pagination';
 import ConfirmDialog from '../../components/ConfirmDialog';
 import { deleteBlog, listBlogs, updateBlogStatus } from '../../services/blogApi';
+import { exportToCsv } from '../../utils/csvUtils';
+
+const BLOG_EXPORT_COLUMNS = [
+  { key: 'title', label: 'Title' },
+  { key: 'slug', label: 'Slug' },
+  { key: 'category', label: 'Category', format: (r) => r.category?.name || r.categoryName || '' },
+  { key: 'author', label: 'Author' },
+  { key: 'status', label: 'Status' },
+  { key: 'excerpt', label: 'Excerpt' },
+  { key: 'publishedAt', label: 'Published At' },
+];
 
 export default function BlogList() {
   const [items, setItems] = useState([]);
@@ -59,6 +70,16 @@ export default function BlogList() {
     }
   };
 
+  const handleExport = async () => {
+    setError('');
+    try {
+      const res = await listBlogs({ page: 1, limit: 1000, search, status });
+      exportToCsv('blogs', BLOG_EXPORT_COLUMNS, res.items || items);
+    } catch (err) {
+      setError(err.message || 'Failed to export blogs.');
+    }
+  };
+
   return (
     <div>
       <div className="admin-page-head">
@@ -68,10 +89,20 @@ export default function BlogList() {
             Create, edit, publish, or save articles as drafts. Drafts remain hidden publicly.
           </p>
         </div>
-        <Link to="/admin/blogs/new" className="admin-btn admin-btn-primary">
-          <Plus size={16} aria-hidden="true" />
-          Create Blog
-        </Link>
+        <div className="admin-filter-group">
+          <button
+            type="button"
+            className="admin-btn admin-btn-outline"
+            onClick={handleExport}
+          >
+            <Download size={16} aria-hidden="true" />
+            Export CSV
+          </button>
+          <Link to="/admin/blogs/new" className="admin-btn admin-btn-primary">
+            <Plus size={16} aria-hidden="true" />
+            Create Blog
+          </Link>
+        </div>
       </div>
 
       {error && <div className="admin-alert admin-alert-error">{error}</div>}

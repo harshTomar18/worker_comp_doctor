@@ -10,6 +10,10 @@ export const SITE = {
   emailHref: 'mailto:info@workerscompdoctorsnearme.com',
   address: '244 Fifth Avenue, Suite M115, New York, N.Y. 10001',
   hours: 'Mon–Fri: 8:30 AM – 6:00 PM',
+  social: {
+    instagram: 'https://www.instagram.com/nofaultdoctornearme/',
+    facebook: 'https://www.facebook.com/profile.php?id=61596960846664',
+  },
   disclaimer:
     'WorkersCompDoctorNearMe.com is a provider connection service, not a medical clinic, hospital, or healthcare provider. We do not diagnose injuries, provide medical advice, or make treatment or insurance decisions. All medical evaluations and treatments are provided independently by licensed healthcare professionals.',
 };

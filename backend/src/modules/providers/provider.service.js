@@ -177,3 +177,94 @@ export async function deleteProvider(id) {
   }
   return doc;
 }
+
+function parseListField(val) {
+  if (Array.isArray(val)) return val.map((v) => cleanString(v)).filter(Boolean);
+  if (typeof val === 'string') {
+    return val
+      .split(/[;|,]/)
+      .map((v) => cleanString(v))
+      .filter(Boolean);
+  }
+  return [];
+}
+
+function parseBoolField(val, fallback = false) {
+  if (typeof val === 'boolean') return val;
+  if (typeof val === 'string') {
+    const s = val.trim().toLowerCase();
+    if (['true', 'yes', '1', 'active'].includes(s)) return true;
+    if (['false', 'no', '0', 'inactive'].includes(s)) return false;
+  }
+  return fallback;
+}
+
+export async function importProviders(rows = []) {
+  if (!Array.isArray(rows) || rows.length === 0) {
+    const err = new Error('No provider rows provided for import.');
+    err.statusCode = 400;
+    throw err;
+  }
+
+  let created = 0;
+  let updated = 0;
+  let skipped = 0;
+  const errors = [];
+
+  for (let i = 0; i < rows.length; i += 1) {
+    const raw = rows[i] || {};
+    const name = cleanString(raw.name || raw.Name);
+    const specialty = cleanString(raw.specialty || raw.Specialty);
+    const category = cleanString(raw.category || raw.Category || specialty);
+    const location = cleanString(raw.location || raw.Location);
+    const address = cleanString(raw.address || raw.Address);
+
+    if (!name || !specialty || !location) {
+      skipped += 1;
+      errors.push(`Row ${i + 1}: name, specialty, and location are required.`);
+      continue;
+    }
+
+    const payload = {
+      name,
+      specialty,
+      category,
+      location,
+      address: address || location,
+      city: cleanString(raw.city || raw.City),
+      state: cleanString(raw.state || raw.State),
+      zipCode: cleanString(raw.zipCode || raw.zip || raw.ZipCode),
+      phone: cleanString(raw.phone || raw.Phone),
+      email: cleanString(raw.email || raw.Email),
+      website: cleanString(raw.website || raw.Website),
+      description: cleanString(raw.description || raw.Description),
+      experience: cleanString(raw.experience || raw.Experience),
+      availability: cleanString(raw.availability || raw.Availability),
+      image: cleanString(raw.image || raw.Image),
+      services: parseListField(raw.services || raw.Services),
+      insurance: parseListField(raw.insurance || raw.Insurance),
+      verified: parseBoolField(raw.verified ?? raw.Verified, true),
+      featured: parseBoolField(raw.featured ?? raw.Featured, false),
+      isActive: parseBoolField(raw.isActive ?? raw.Active ?? raw.status, true),
+    };
+
+    try {
+      const existing = await Provider.findOne({
+        name: new RegExp(`^${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`, 'i'),
+        location: new RegExp(`^${location.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`, 'i'),
+      });
+      if (existing) {
+        await updateProvider(existing._id, payload);
+        updated += 1;
+      } else {
+        await createProvider(payload);
+        created += 1;
+      }
+    } catch (err) {
+      skipped += 1;
+      errors.push(`Row ${i + 1} (${name}): ${err.message}`);
+    }
+  }
+
+  return { created, updated, skipped, errors: errors.slice(0, 20) };
+}

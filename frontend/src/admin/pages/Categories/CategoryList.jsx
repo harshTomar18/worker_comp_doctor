@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Edit2, Plus, Trash2 } from 'lucide-react';
+import { Download, Edit2, Plus, Trash2 } from 'lucide-react';
 import ConfirmDialog from '../../components/ConfirmDialog';
 import {
   createCategory,
@@ -7,6 +7,13 @@ import {
   listCategories,
   updateCategory,
 } from '../../services/categoryApi';
+import { exportToCsv } from '../../utils/csvUtils';
+
+const CATEGORY_EXPORT_COLUMNS = [
+  { key: 'name', label: 'Name' },
+  { key: 'slug', label: 'Slug' },
+  { key: 'description', label: 'Description' },
+];
 
 export default function CategoryList() {
   const [items, setItems] = useState([]);
@@ -93,6 +100,14 @@ export default function CategoryList() {
             Manage categories used across public blog archives.
           </p>
         </div>
+        <button
+          type="button"
+          className="admin-btn admin-btn-outline"
+          onClick={() => exportToCsv('categories', CATEGORY_EXPORT_COLUMNS, items)}
+        >
+          <Download size={16} aria-hidden="true" />
+          Export CSV
+        </button>
       </div>
 
       {error && <div className="admin-alert admin-alert-error">{error}</div>}

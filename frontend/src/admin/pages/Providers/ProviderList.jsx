@@ -1,16 +1,40 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Edit2, Plus, Star, Trash2 } from 'lucide-react';
+import { Download, Edit2, Plus, Star, Trash2, Upload } from 'lucide-react';
 import SearchFilter from '../../components/SearchFilter';
 import Pagination from '../../components/Pagination';
 import ConfirmDialog from '../../components/ConfirmDialog';
 import { resolveMediaUrl } from '../../services/adminApi';
 import {
   deleteProvider,
+  importProviders,
   listProviders,
   updateProvider,
 } from '../../services/providerApi';
 import { listMasterItems } from '../../services/masterApi';
+import { exportToCsv, parseCsvText } from '../../utils/csvUtils';
+
+const PROVIDER_EXPORT_COLUMNS = [
+  { key: 'name', label: 'name' },
+  { key: 'specialty', label: 'specialty' },
+  { key: 'category', label: 'category' },
+  { key: 'location', label: 'location' },
+  { key: 'address', label: 'address' },
+  { key: 'city', label: 'city' },
+  { key: 'state', label: 'state' },
+  { key: 'zipCode', label: 'zipCode' },
+  { key: 'phone', label: 'phone' },
+  { key: 'email', label: 'email' },
+  { key: 'website', label: 'website' },
+  { key: 'experience', label: 'experience' },
+  { key: 'availability', label: 'availability' },
+  { key: 'services', label: 'services' },
+  { key: 'insurance', label: 'insurance' },
+  { key: 'verified', label: 'verified' },
+  { key: 'featured', label: 'featured' },
+  { key: 'isActive', label: 'isActive' },
+  { key: 'image', label: 'image' },
+];
 
 export default function ProviderList() {
   const [items, setItems] = useState([]);
@@ -23,6 +47,8 @@ export default function ProviderList() {
   const [error, setError] = useState('');
   const [deleteTarget, setDeleteTarget] = useState(null);
   const [deleting, setDeleting] = useState(false);
+  const [importing, setImporting] = useState(false);
+  const [importMsg, setImportMsg] = useState('');
   const [specialtyOptions, setSpecialtyOptions] = useState([
     'Physical Therapy',
     'Pain Management',
@@ -91,6 +117,42 @@ export default function ProviderList() {
     }
   };
 
+  const handleExport = async () => {
+    setError('');
+    try {
+      const res = await listProviders({ page: 1, limit: 1000, search, category, status });
+      exportToCsv('providers', PROVIDER_EXPORT_COLUMNS, res.items || items);
+    } catch (err) {
+      setError(err.message || 'Failed to export providers.');
+    }
+  };
+
+  const handleImportFile = async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setError('');
+    setImportMsg('');
+    setImporting(true);
+    try {
+      const text = await file.text();
+      const rows = parseCsvText(text);
+      if (rows.length === 0) {
+        throw new Error('CSV file is empty or missing valid data rows.');
+      }
+      const res = await importProviders(rows);
+      const summary = res.data || {};
+      setImportMsg(
+        `Import complete: ${summary.created || 0} created, ${summary.updated || 0} updated, ${summary.skipped || 0} skipped.`
+      );
+      load();
+    } catch (err) {
+      setError(err.message || 'Failed to import CSV.');
+    } finally {
+      setImporting(false);
+      e.target.value = '';
+    }
+  };
+
   return (
     <div>
       <div className="admin-page-head">
@@ -100,13 +162,38 @@ export default function ProviderList() {
             Manage doctors, specialties, locations, featured status, and public visibility.
           </p>
         </div>
-        <Link to="/admin/providers/new" className="admin-btn admin-btn-primary">
-          <Plus size={16} aria-hidden="true" />
-          Add Provider
-        </Link>
+        <div className="admin-filter-group">
+          <button
+            type="button"
+            className="admin-btn admin-btn-outline"
+            onClick={handleExport}
+          >
+            <Download size={16} aria-hidden="true" />
+            Export CSV
+          </button>
+          <label
+            className="admin-btn admin-btn-outline"
+            style={{ cursor: importing ? 'not-allowed' : 'pointer', margin: 0 }}
+          >
+            <Upload size={16} aria-hidden="true" />
+            {importing ? 'Importing...' : 'Import CSV'}
+            <input
+              type="file"
+              accept=".csv,text/csv"
+              onChange={handleImportFile}
+              disabled={importing}
+              style={{ display: 'none' }}
+            />
+          </label>
+          <Link to="/admin/providers/new" className="admin-btn admin-btn-primary">
+            <Plus size={16} aria-hidden="true" />
+            Add Provider
+          </Link>
+        </div>
       </div>
 
       {error && <div className="admin-alert admin-alert-error">{error}</div>}
+      {importMsg && <div className="admin-alert admin-alert-success">{importMsg}</div>}
 
       <div className="admin-card">
         <SearchFilter
