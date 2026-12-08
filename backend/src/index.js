@@ -53,6 +53,10 @@ import {
   adminPageContentRouter,
   publicPageContentRouter,
 } from './modules/pageContent/pageContent.routes.js';
+import {
+  adminProviderClickRouter,
+  publicProviderClickRouter,
+} from './modules/providerClicks/providerClick.routes.js';
 import { ensurePageContentSeeded } from './modules/pageContent/pageContent.service.js';
 import {
   getFrontendDistDir,
@@ -85,6 +89,7 @@ app.use('/api/location-pages', publicLocationPageRouter);
 app.use('/api/redirects', publicRedirectRouter);
 app.use('/api/doctor-inquiries', publicDoctorInquiryRouter);
 app.use('/api/page-content', publicPageContentRouter);
+app.use('/api/provider-clicks', publicProviderClickRouter);
 app.use('/', publicSitemapRouter);
 
 // Admin APIs (Protected by JWT + RBAC)
@@ -100,6 +105,7 @@ app.use('/api/admin/sitemap', adminSitemapRouter);
 app.use('/api/admin/redirects', adminRedirectRouter);
 app.use('/api/admin/doctor-inquiries', adminDoctorInquiryRouter);
 app.use('/api/admin/page-content', adminPageContentRouter);
+app.use('/api/admin/provider-clicks', adminProviderClickRouter);
 
 const frontendDist = getFrontendDistDir();
 if (frontendDist) {

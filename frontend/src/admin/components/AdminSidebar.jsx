@@ -34,6 +34,7 @@ const NAV_ITEMS = [
     children: [
       { label: 'All Providers', to: '/admin/providers' },
       { label: 'Add Provider', to: '/admin/providers/new' },
+      { label: 'Provider Clicks', to: '/admin/provider-clicks' },
     ],
   },
   {

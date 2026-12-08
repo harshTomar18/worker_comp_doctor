@@ -51,3 +51,25 @@ export function fetchPublicRedirects() {
 export function fetchPublicPageContent(slug) {
   return fetchJson(`/api/page-content/${encodeURIComponent(slug)}`);
 }
+
+export function trackProviderClick(provider, buttonType) {
+  if (!provider?.name) return;
+  try {
+    fetch(`${API_BASE_URL}/api/provider-clicks`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      keepalive: true,
+      body: JSON.stringify({
+        providerId: provider._id || provider.id || '',
+        providerName: provider.name,
+        specialty: provider.specialty || '',
+        location: provider.location || '',
+        phone: provider.phone || '',
+        buttonType,
+        pagePath: typeof window !== 'undefined' ? window.location.pathname : '/',
+      }),
+    }).catch(() => {});
+  } catch {
+    // non-blocking analytics
+  }
+}

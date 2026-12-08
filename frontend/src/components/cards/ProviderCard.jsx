@@ -1,6 +1,9 @@
 import { BadgeCheck, MapPin, Phone } from 'lucide-react';
 import { useAppointmentModal } from '../../context/AppointmentModalContext';
-import { resolvePublicMedia } from '../../services/publicContentService';
+import {
+  resolvePublicMedia,
+  trackProviderClick,
+} from '../../services/publicContentService';
 
 export default function ProviderCard({ provider }) {
   const { openModal } = useAppointmentModal();
@@ -46,7 +49,10 @@ export default function ProviderCard({ provider }) {
             type="button"
             className="btn btn-primary"
             style={{ flex: 1 }}
-            onClick={() => openModal(provider)}
+            onClick={() => {
+              trackProviderClick(provider, 'book_appointment');
+              openModal(provider);
+            }}
           >
             Book Appointment
           </button>
@@ -56,7 +62,10 @@ export default function ProviderCard({ provider }) {
             style={{ paddingInline: '0.85rem', flexShrink: 0 }}
             aria-label={`Book and call ${provider.name}`}
             title={`Book & Call ${provider.name}`}
-            onClick={() => openModal(provider, { callAfterSubmit: true })}
+            onClick={() => {
+              trackProviderClick(provider, 'call');
+              openModal(provider, { callAfterSubmit: true });
+            }}
           >
             <Phone size={18} aria-hidden="true" />
           </button>

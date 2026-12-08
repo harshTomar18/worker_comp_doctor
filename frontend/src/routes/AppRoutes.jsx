@@ -62,6 +62,7 @@ const AdminMasterData = lazy(() => import('../admin/pages/MasterData'));
 const AdminSitemapManager = lazy(() => import('../admin/pages/SitemapManager'));
 const AdminRedirectManager = lazy(() => import('../admin/pages/RedirectManager'));
 const AdminDoctorInquiries = lazy(() => import('../admin/pages/DoctorInquiries'));
+const AdminProviderClicks = lazy(() => import('../admin/pages/ProviderClicks'));
 const AdminPageContent = lazy(() => import('../admin/pages/PageContentManager'));
 const AdminSettings = lazy(() => import('../admin/pages/Settings'));
 
@@ -126,6 +127,7 @@ export default function AppRoutes() {
               <Route path="sitemap" element={<AdminSitemapManager />} />
               <Route path="redirects" element={<AdminRedirectManager />} />
               <Route path="doctor-inquiries" element={<AdminDoctorInquiries />} />
+              <Route path="provider-clicks" element={<AdminProviderClicks />} />
               <Route path="page-content" element={<AdminPageContent />} />
               <Route path="settings" element={<AdminSettings />} />
             </Route>
