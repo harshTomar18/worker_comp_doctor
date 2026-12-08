@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import {
   Bold,
+  ChevronDown,
   Code2,
   Eye,
   Heading2,
@@ -16,13 +17,24 @@ import {
 } from 'lucide-react';
 import { resolveMediaUrl, uploadAdminImage } from '../services/adminApi';
 
+const BLOCK_OPTIONS = [
+  { tag: 'h1', label: 'Heading 1' },
+  { tag: 'h2', label: 'Heading 2' },
+  { tag: 'h3', label: 'Heading 3' },
+  { tag: 'h4', label: 'Heading 4' },
+  { tag: 'p', label: 'Normal' },
+];
+
 export default function RichTextEditor({ value, onChange }) {
   const editorRef = useRef(null);
   const fileInputRef = useRef(null);
   const savedRangeRef = useRef(null);
+  const formatWrapRef = useRef(null);
 
   const [mode, setMode] = useState('visual');
   const [linkOpen, setLinkOpen] = useState(false);
+  const [formatOpen, setFormatOpen] = useState(false);
+  const [activeBlock, setActiveBlock] = useState('p');
   const [anchorText, setAnchorText] = useState('');
   const [linkUrl, setLinkUrl] = useState('');
 
@@ -36,9 +48,47 @@ export default function RichTextEditor({ value, onChange }) {
     }
   }, [value, mode]);
 
+  useEffect(() => {
+    const handleOutside = (e) => {
+      if (formatWrapRef.current && !formatWrapRef.current.contains(e.target)) {
+        setFormatOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleOutside);
+    return () => document.removeEventListener('mousedown', handleOutside);
+  }, []);
+
+  const detectActiveBlock = () => {
+    const sel = window.getSelection();
+    if (!sel || sel.rangeCount === 0 || !editorRef.current?.contains(sel.anchorNode)) {
+      return;
+    }
+    let node = sel.anchorNode;
+    while (node && node !== editorRef.current) {
+      if (node.nodeType === 1) {
+        const tag = node.tagName.toLowerCase();
+        if (['h1', 'h2', 'h3', 'h4', 'p'].includes(tag)) {
+          setActiveBlock(tag);
+          return;
+        }
+      }
+      node = node.parentNode;
+    }
+    setActiveBlock('p');
+  };
+
   const exec = (cmd, arg = null) => {
     editorRef.current?.focus();
     document.execCommand(cmd, false, arg);
+    if (editorRef.current) onChange(editorRef.current.innerHTML);
+    detectActiveBlock();
+  };
+
+  const applyBlockTag = (tag) => {
+    editorRef.current?.focus();
+    document.execCommand('formatBlock', false, `<${tag}>`);
+    setActiveBlock(tag);
+    setFormatOpen(false);
     if (editorRef.current) onChange(editorRef.current.innerHTML);
   };
 
@@ -155,7 +205,42 @@ export default function RichTextEditor({ value, onChange }) {
 
       {mode === 'visual' && (
         <div className="admin-editor-toolbar" role="toolbar" aria-label="Rich text formatting">
-          <button type="button" className="admin-btn admin-btn-outline admin-btn-sm" onClick={() => exec('bold')} title="Bold">
+          <div className="admin-format-wrap" ref={formatWrapRef}>
+            <button
+              type="button"
+              className="admin-btn admin-btn-outline admin-btn-sm admin-format-trigger"
+              onMouseDown={(e) => e.preventDefault()}
+              onClick={() => setFormatOpen((prev) => !prev)}
+              aria-haspopup="listbox"
+              aria-expanded={formatOpen}
+              title="Text Format"
+            >
+              <span>
+                {BLOCK_OPTIONS.find((o) => o.tag === activeBlock)?.label || 'Normal'}
+              </span>
+              <ChevronDown size={14} aria-hidden="true" />
+            </button>
+            {formatOpen && (
+              <div className="admin-format-menu" role="listbox" aria-label="Heading level">
+                {BLOCK_OPTIONS.map((opt) => (
+                  <button
+                    key={opt.tag}
+                    type="button"
+                    role="option"
+                    aria-selected={activeBlock === opt.tag}
+                    className={`admin-format-option admin-format-option-${opt.tag} ${
+                      activeBlock === opt.tag ? 'active' : ''
+                    }`}
+                    onMouseDown={(e) => e.preventDefault()}
+                    onClick={() => applyBlockTag(opt.tag)}
+                  >
+                    {opt.label}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+          <button type="button" className="admin-btn admin-btn-outline admin-btn-sm" onMouseDown={(e) => e.preventDefault()} onClick={() => exec('bold')} title="Bold">
             <Bold size={14} />
           </button>
           <button type="button" className="admin-btn admin-btn-outline admin-btn-sm" onClick={() => exec('italic')} title="Italic">
@@ -270,6 +355,8 @@ export default function RichTextEditor({ value, onChange }) {
           contentEditable
           suppressContentEditableWarning
           onInput={(e) => onChange(e.currentTarget.innerHTML)}
+          onKeyUp={detectActiveBlock}
+          onMouseUp={detectActiveBlock}
         />
       ) : (
         <textarea
