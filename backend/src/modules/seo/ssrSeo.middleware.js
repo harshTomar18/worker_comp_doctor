@@ -66,6 +66,12 @@ const CORE_SEO = {
       'Explore Workers Compensation medical specialties including Orthopedics, Pain Management, Chiropractic Care, and Physical Therapy in New York.',
     h1: 'Medical Specialties',
   },
+  '/locations/': {
+    title: 'Our Locations | Workers Comp Doctor Near Me in NYC',
+    description:
+      'Explore all New York boroughs and regions served by WorkersCompDoctorsNearMe.com including Queens, Brooklyn, Bronx, Manhattan, Staten Island, and Westchester.',
+    h1: 'Our Locations',
+  },
   '/blogs/': {
     title: 'Blogs | Workers Comp Doctor Near Me in New York City',
     description:

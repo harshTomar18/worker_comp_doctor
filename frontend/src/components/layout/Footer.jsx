@@ -69,7 +69,10 @@ export default function Footer() {
           <div>
             <h3 className="footer-heading">Our Locations</h3>
             <ul className="footer-links">
-              {navLocations.map((loc) => (
+              <li>
+                <Link to="/locations/">All Locations</Link>
+              </li>
+              {navLocations.slice(0, 5).map((loc) => (
                 <li key={loc.path}>
                   <Link to={loc.path}>{loc.shortLabel}</Link>
                 </li>

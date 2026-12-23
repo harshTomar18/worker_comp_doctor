@@ -9,6 +9,7 @@ const CORE_ROUTES = [
   { path: '/about-us/', label: 'About Us', priority: 0.8, changefreq: 'monthly' },
   { path: '/provider-network/', label: 'Provider Network', priority: 0.9, changefreq: 'weekly' },
   { path: '/specialty/', label: 'Medical Specialties', priority: 0.8, changefreq: 'monthly' },
+  { path: '/locations/', label: 'Locations', priority: 0.8, changefreq: 'weekly' },
   { path: '/blogs/', label: 'Blogs', priority: 0.8, changefreq: 'weekly' },
   { path: '/contact-us/', label: 'Contact Us', priority: 0.7, changefreq: 'monthly' },
   {

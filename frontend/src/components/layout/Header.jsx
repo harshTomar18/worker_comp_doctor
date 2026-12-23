@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
-import { ChevronDown, Mail, Menu, Phone, X } from 'lucide-react';
+import { ChevronDown, Mail, MapPin, Menu, Phone, X } from 'lucide-react';
 import { MAIN_NAV, NAV_LOCATIONS, SITE } from '../../data/site';
 import { useAppointmentModal } from '../../context/AppointmentModalContext';
 import { fetchPublicLocationPages } from '../../services/publicContentService';
@@ -93,7 +93,21 @@ export default function Header() {
                       <ChevronDown size={15} aria-hidden="true" />
                     </button>
                     <div className="nav-dropdown" role="menu">
-                      {navLocations.map((loc) => (
+                      <NavLink
+                        to="/locations/"
+                        className={({ isActive }) =>
+                          `nav-dropdown-link nav-dropdown-all ${isActive ? 'active' : ''}`
+                        }
+                        role="menuitem"
+                        onClick={(e) => {
+                          e.currentTarget.blur();
+                          setDesktopDropdownOpen(false);
+                        }}
+                      >
+                        <MapPin size={15} className="nav-dropdown-icon" aria-hidden="true" />
+                        <span>All Locations</span>
+                      </NavLink>
+                      {navLocations.slice(0, 5).map((loc) => (
                         <NavLink
                           key={loc.path}
                           to={loc.path}
@@ -106,7 +120,8 @@ export default function Header() {
                             setDesktopDropdownOpen(false);
                           }}
                         >
-                          <span>{loc.label}</span>
+                          <MapPin size={15} className="nav-dropdown-icon" aria-hidden="true" />
+                          <span>{loc.shortLabel}</span>
                         </NavLink>
                       ))}
                     </div>
@@ -181,9 +196,12 @@ export default function Header() {
                 </button>
                 {locationsOpen && (
                   <div className="mobile-subnav">
-                    {navLocations.map((loc) => (
+                    <Link to="/locations/" onClick={closeMobile}>
+                      All Locations
+                    </Link>
+                    {navLocations.slice(0, 5).map((loc) => (
                       <Link key={loc.path} to={loc.path} onClick={closeMobile}>
-                        {loc.label}
+                        {loc.shortLabel}
                       </Link>
                     ))}
                   </div>

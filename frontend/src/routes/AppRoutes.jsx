@@ -20,6 +20,7 @@ const ProviderNetworkPage = lazy(() =>
   import('../pages/Providers/ProviderNetworkPage')
 );
 const SpecialtyPage = lazy(() => import('../pages/Specialty/SpecialtyPage'));
+const LocationsIndexPage = lazy(() => import('../pages/Locations/LocationsIndexPage'));
 const LocationPage = lazy(() => import('../pages/Locations/LocationPage'));
 const BlogListPage = lazy(() => import('../pages/Blogs/BlogListPage'));
 const BlogDetailPage = lazy(() => import('../pages/Blogs/BlogDetailPage'));
@@ -142,6 +143,8 @@ export default function AppRoutes() {
             <Route path="/provider-network/" element={<ProviderNetworkPage />} />
             <Route path="/specialty" element={<SpecialtyPage />} />
             <Route path="/specialty/" element={<SpecialtyPage />} />
+            <Route path="/locations" element={<LocationsIndexPage />} />
+            <Route path="/locations/" element={<LocationsIndexPage />} />
             <Route path="/blogs" element={<BlogListPage />} />
             <Route path="/blogs/" element={<BlogListPage />} />
             <Route path="/category/:categorySlug" element={<BlogListPage />} />
