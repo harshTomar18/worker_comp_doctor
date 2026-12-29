@@ -3,6 +3,7 @@ import { Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { fetchPublicRedirects } from '../services/publicContentService';
 import MainLayout from '../layouts/MainLayout';
 import PageLoader from '../components/common/PageLoader';
+import TagInjector from '../components/common/TagInjector';
 import HomePage from '../pages/Home/HomePage';
 import ProtectedAdminRoute from '../admin/components/ProtectedAdminRoute';
 
@@ -62,6 +63,7 @@ const AdminFaqList = lazy(() => import('../admin/pages/FAQs/FaqList'));
 const AdminMasterData = lazy(() => import('../admin/pages/MasterData'));
 const AdminSitemapManager = lazy(() => import('../admin/pages/SitemapManager'));
 const AdminRedirectManager = lazy(() => import('../admin/pages/RedirectManager'));
+const AdminTagManager = lazy(() => import('../admin/pages/TagManager'));
 const AdminDoctorInquiries = lazy(() => import('../admin/pages/DoctorInquiries'));
 const AdminProviderClicks = lazy(() => import('../admin/pages/ProviderClicks'));
 const AdminPageContent = lazy(() => import('../admin/pages/PageContentManager'));
@@ -101,6 +103,7 @@ export default function AppRoutes() {
   return (
     <>
       <ScrollToTop />
+      <TagInjector />
       <Suspense fallback={<PageLoader />}>
         <Routes>
           {/* Admin Routes */}
@@ -127,6 +130,7 @@ export default function AppRoutes() {
               <Route path="master-data" element={<AdminMasterData />} />
               <Route path="sitemap" element={<AdminSitemapManager />} />
               <Route path="redirects" element={<AdminRedirectManager />} />
+              <Route path="tags" element={<AdminTagManager />} />
               <Route path="doctor-inquiries" element={<AdminDoctorInquiries />} />
               <Route path="provider-clicks" element={<AdminProviderClicks />} />
               <Route path="page-content" element={<AdminPageContent />} />

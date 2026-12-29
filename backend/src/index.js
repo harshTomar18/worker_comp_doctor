@@ -46,6 +46,10 @@ import {
   publicRedirectRouter,
 } from './modules/redirects/redirect.routes.js';
 import {
+  adminTagRouter,
+  publicTagRouter,
+} from './modules/tags/tag.routes.js';
+import {
   adminDoctorInquiryRouter,
   publicDoctorInquiryRouter,
 } from './modules/doctorInquiries/doctorInquiry.routes.js';
@@ -87,6 +91,7 @@ app.use('/api/faqs', publicFaqRouter);
 app.use('/api/master', publicMasterRouter);
 app.use('/api/location-pages', publicLocationPageRouter);
 app.use('/api/redirects', publicRedirectRouter);
+app.use('/api/tags', publicTagRouter);
 app.use('/api/doctor-inquiries', publicDoctorInquiryRouter);
 app.use('/api/page-content', publicPageContentRouter);
 app.use('/api/provider-clicks', publicProviderClickRouter);
@@ -103,6 +108,7 @@ app.use('/api/admin/master', adminMasterRouter);
 app.use('/api/admin/location-pages', adminLocationPageRouter);
 app.use('/api/admin/sitemap', adminSitemapRouter);
 app.use('/api/admin/redirects', adminRedirectRouter);
+app.use('/api/admin/tags', adminTagRouter);
 app.use('/api/admin/doctor-inquiries', adminDoctorInquiryRouter);
 app.use('/api/admin/page-content', adminPageContentRouter);
 app.use('/api/admin/provider-clicks', adminProviderClickRouter);

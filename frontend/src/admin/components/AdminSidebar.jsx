@@ -90,6 +90,7 @@ const NAV_ITEMS = [
     children: [
       { label: 'Sitemap & URLs', to: '/admin/sitemap' },
       { label: '301 Redirects', to: '/admin/redirects' },
+      { label: 'GTM & Tag Manager', to: '/admin/tags' },
       { label: 'Page Content', to: '/admin/page-content' },
     ],
   },

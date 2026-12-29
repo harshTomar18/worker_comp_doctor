@@ -7,6 +7,7 @@ import { LocationPage } from '../../models/LocationPage.js';
 import { PageContent } from '../../models/PageContent.js';
 import { SitemapEntry } from '../../models/SitemapEntry.js';
 import { findActiveRedirect } from '../redirects/redirect.service.js';
+import { getRenderedTagsForPath } from '../tags/tag.service.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DIST_DIR = path.resolve(__dirname, '../../../../frontend/dist');
@@ -381,14 +382,42 @@ function injectSeoTags(html, seo) {
 
   let output = cleaned.replace(
     '</head>',
-    `  ${tags.filter(Boolean).join('\n    ')}\n  </head>`
+    () => `  ${tags.filter(Boolean).join('\n    ')}\n  </head>`
   );
 
   if (seo.noscriptHtml) {
     output = output.replace(
       '<div id="root"></div>',
-      `<noscript>${seo.noscriptHtml}</noscript>\n    <div id="root"></div>`
+      () => `<noscript>${seo.noscriptHtml}</noscript>\n    <div id="root"></div>`
     );
+  }
+
+  return output;
+}
+
+function injectDynamicTags(html, tagBuckets) {
+  if (!tagBuckets) return html;
+  let output = html;
+
+  const headParts = [...(tagBuckets.head || [])];
+  if (Array.isArray(tagBuckets.injectedIds) && tagBuckets.injectedIds.length > 0) {
+    headParts.push(
+      `<script>window.__WCD_SSR_TAGS__=${JSON.stringify(tagBuckets.injectedIds)};</script>`
+    );
+  }
+  if (headParts.length > 0) {
+    const headBlock = `\n    ${headParts.join('\n    ')}\n  `;
+    output = output.replace(/<\/head>/i, () => `${headBlock}</head>`);
+  }
+
+  if (tagBuckets.body_start?.length > 0) {
+    const bodyStartBlock = `\n    ${tagBuckets.body_start.join('\n    ')}\n`;
+    output = output.replace(/<body[^>]*>/i, (match) => `${match}${bodyStartBlock}`);
+  }
+
+  if (tagBuckets.body_end?.length > 0) {
+    const bodyEndBlock = `\n    ${tagBuckets.body_end.join('\n    ')}\n  `;
+    output = output.replace(/<\/body>/i, () => `${bodyEndBlock}</body>`);
   }
 
   return output;
@@ -444,7 +473,18 @@ export async function ssrSeoMiddleware(req, res, next) {
     const html = fs.readFileSync(templatePath, 'utf8');
     const siteUrl = getSiteUrl(req);
     const seo = await resolveRouteSeo(req.path, siteUrl);
-    const rendered = injectSeoTags(html, seo);
+    let rendered = injectSeoTags(html, seo);
+
+    const isAdminPath = req.path === '/admin' || req.path.startsWith('/admin/');
+    if (!isAdminPath) {
+      try {
+        const tagBuckets = await getRenderedTagsForPath(req.path);
+        rendered = injectDynamicTags(rendered, tagBuckets);
+      } catch {
+        // fail open so pages still render if tag lookup fails
+      }
+    }
+
     res.set('Content-Type', 'text/html; charset=utf-8');
     res.status(seo.statusCode || 200).send(rendered);
   } catch (err) {
