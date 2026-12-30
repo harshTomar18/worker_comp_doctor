@@ -1,8 +1,9 @@
 import { DoctorInquiry } from '../../models/DoctorInquiry.js';
 import { cleanString } from '../../utils/sanitize.js';
 import { sendDoctorInquiryNotification } from '../../utils/mailer.js';
+import { enqueueCrmLead } from '../crm/crmOutbox.service.js';
 
-export async function createPublicDoctorInquiry(payload = {}) {
+export async function createPublicDoctorInquiry(payload = {}, requestContext = {}) {
   const doctorName = cleanString(payload.doctorName);
   const clinicName = cleanString(payload.clinicName);
   const email = cleanString(payload.email).toLowerCase();
@@ -52,6 +53,17 @@ export async function createPublicDoctorInquiry(payload = {}) {
     .catch((err) => {
       console.error('Doctor inquiry email notification failed:', err.message);
     });
+
+  enqueueCrmLead({
+    lead: created,
+    leadType: 'doctor_inquiry',
+    requestContext: {
+      pageUrl: requestContext.pageUrl || payload?.pageUrl || '',
+      referer: requestContext.referer || '',
+      formName: payload?.formName || 'Doctor Directory Application',
+      utm: payload?.utm || requestContext.utm || {},
+    },
+  });
 
   return created;
 }

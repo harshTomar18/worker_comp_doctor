@@ -2,7 +2,10 @@ import * as service from './doctorInquiry.service.js';
 
 export async function createPublic(req, res, next) {
   try {
-    const doc = await service.createPublicDoctorInquiry(req.body || {});
+    const doc = await service.createPublicDoctorInquiry(req.body || {}, {
+      referer: req.get('referer') || '',
+      pageUrl: req.body?.pageUrl || req.get('referer') || '',
+    });
     res.status(201).json({
       ok: true,
       message: 'Application received. Our provider relations team will review and reach out shortly.',

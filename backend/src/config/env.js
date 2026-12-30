@@ -18,4 +18,9 @@ export const ENV = {
     process.env.SMTP_FROM_NAME || 'Workers Comp Doctors Near Me',
   SMTP_FROM_EMAIL: process.env.SMTP_FROM_EMAIL || process.env.SMTP_USER || '',
   NOTIFY_EMAILS: process.env.NOTIFY_EMAILS || '',
+  CRM_BASE_URL: String(process.env.CRM_BASE_URL || '')
+    .trim()
+    .replace(/\/+$/, ''),
+  CRM_API_KEY: String(process.env.CRM_API_KEY || '').trim(),
+  CRM_OUTBOX_INTERVAL_MS: Number(process.env.CRM_OUTBOX_INTERVAL_MS || 60000),
 };

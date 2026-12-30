@@ -16,6 +16,7 @@ import { API_BASE_URL } from '../../config/apiConfig';
 import { SITE } from '../../data/site';
 import { fetchPublicMaster } from '../../services/publicContentService';
 import { formatUsPhone } from '../../utils/formValidation';
+import { getUtmParams } from '../../utils/utm';
 
 const SUPPORT_CARDS = [
   {
@@ -221,7 +222,12 @@ export default function ForDoctorsPage() {
       const res = await fetch(`${API_BASE_URL}/api/doctor-inquiries`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form),
+        body: JSON.stringify({
+          ...form,
+          pageUrl: typeof window !== 'undefined' ? window.location.href : '',
+          formName: 'Doctor Directory Application',
+          utm: getUtmParams(),
+        }),
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {

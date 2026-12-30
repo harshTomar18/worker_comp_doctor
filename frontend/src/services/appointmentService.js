@@ -1,4 +1,5 @@
 import { API_ENDPOINTS } from '../config/apiConfig';
+import { getUtmParams } from '../utils/utm';
 
 const ENDPOINT = import.meta.env.VITE_FORM_ENDPOINT || API_ENDPOINTS.appointments;
 
@@ -20,6 +21,8 @@ export async function submitAppointmentRequest(payload) {
       doctorName: payload.doctorName || '',
       doctorPhone: payload.doctorPhone || '',
       refererTitle: document.title,
+      pageUrl: typeof window !== 'undefined' ? window.location.href : '',
+      utm: getUtmParams(),
     }),
   });
 

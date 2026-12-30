@@ -62,6 +62,7 @@ import {
   publicProviderClickRouter,
 } from './modules/providerClicks/providerClick.routes.js';
 import { ensurePageContentSeeded } from './modules/pageContent/pageContent.service.js';
+import { startCrmOutboxWorker } from './modules/crm/crmOutbox.service.js';
 import {
   getFrontendDistDir,
   ssrSeoMiddleware,
@@ -134,6 +135,7 @@ connectDB()
   .then(async () => {
     await seedDatabaseIfEmpty();
     await ensurePageContentSeeded();
+    startCrmOutboxWorker();
     app.listen(ENV.PORT, '127.0.0.1', () => {
       console.log(`WCD Backend API listening on http://127.0.0.1:${ENV.PORT}`);
     });

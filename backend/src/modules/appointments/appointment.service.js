@@ -1,5 +1,6 @@
 import { Appointment } from '../../../models/Appointment.js';
 import { sendAppointmentNotification } from '../../utils/mailer.js';
+import { enqueueCrmLead } from '../crm/crmOutbox.service.js';
 
 const ALLOWED_TRANSITIONS = {
   new: ['pending', 'confirmed', 'completed', 'cancelled'],
@@ -12,7 +13,7 @@ const ALLOWED_TRANSITIONS = {
   closed: [],
 };
 
-export async function createPublicAppointment(payload) {
+export async function createPublicAppointment(payload, requestContext = {}) {
   const {
     name = '',
     phone = '',
@@ -83,6 +84,17 @@ export async function createPublicAppointment(payload) {
     .catch((err) => {
       console.error('Appointment email notification failed:', err.message);
     });
+
+  enqueueCrmLead({
+    lead: created,
+    leadType: 'appointment',
+    requestContext: {
+      pageUrl: requestContext.pageUrl || payload?.pageUrl || '',
+      referer: requestContext.referer || '',
+      formName: payload?.formName || requestContext.formName || '',
+      utm: payload?.utm || requestContext.utm || {},
+    },
+  });
 
   return created;
 }

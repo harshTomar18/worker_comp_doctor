@@ -2,7 +2,10 @@ import * as appointmentService from './appointment.service.js';
 
 export async function createPublic(req, res, next) {
   try {
-    const doc = await appointmentService.createPublicAppointment(req.body || {});
+    const doc = await appointmentService.createPublicAppointment(req.body || {}, {
+      referer: req.get('referer') || '',
+      pageUrl: req.body?.pageUrl || req.get('referer') || '',
+    });
     return res.status(201).json({
       ok: true,
       id: doc._id,
