@@ -241,7 +241,7 @@ export async function dispatchOutboxEvent(eventId) {
     return { skipped: true, reason: 'not_claimable' };
   }
 
-  const endpoint = `${baseUrl}/api/v1/integrations/leads`;
+  const endpoint = `${baseUrl}/api/integrations/leads`;
   const nextAttemptCount = (event.attempts || 0) + 1;
 
   try {
